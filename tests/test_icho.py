@@ -6,7 +6,11 @@ are supplied here so that this test can run offline without an agent.
 
 import unittest
 
-from oct_tutor.chemistry import check_step
+from rdkit import Chem
+
+from oct_tutor.cdxml import write
+from oct_tutor.chemistry import check_step, verify
+from oct_tutor.layout import layout
 
 EVENTS = {
     "18-alkoxide": (
@@ -38,6 +42,24 @@ EVENTS = {
 
 
 class ArrowChecks(unittest.TestCase):
+    def test_ring_closure_preserves_the_neighboring_stereocenter(self):
+        event = verify(*EVENTS["alkoxide-19"])
+        self.assertEqual({tuple(c["atoms"]) for c in event.changes}, {(4, 5), (5, 6)})
+        for molecule, arrows in ((event.before, event.arrows), (event.after, [])):
+            center = next(a for a in molecule.GetAtoms() if a.GetAtomMapNum() == 3)
+            self.assertEqual({a.GetAtomMapNum() for a in center.GetNeighbors()}, {2, 4, 5})
+            self.assertEqual(center.GetTotalNumHs(), 1)
+            # The wedge may move. Read back the stereochemistry in this specific example.
+            fragments = Chem.MolsFromCDXML(write(layout(molecule, arrows)), removeHs=False)
+            labels = [
+                label
+                for fragment in fragments
+                for _, label in Chem.FindMolChiralCenters(
+                    fragment, includeUnassigned=True, useLegacyImplementation=False
+                )
+            ]
+            self.assertEqual(labels, ["R"])
+
     def test_reference_and_reordered_arrows(self):
         for event, (before, after, arrows) in EVENTS.items():
             for moves in (arrows, list(reversed(arrows))):

@@ -4,7 +4,7 @@ These are sample exchanges. Match the labels, viewing angle and level of detail 
 
 ## Ring closure · IChO 2022, 9.3
 
-The ring closure starts from the alkoxide formed when the secondary alcohol in 18 loses a proton. The chain reads HOCH₂–CH(O⁻)–CH₂OTs. Both drawings show the same face of the molecule.
+The ring closure starts from the alkoxide formed when the secondary alcohol in 18 loses a proton. The chain reads HOCH₂–CH(O⁻)–CH₂OTs. The aligned illustrations in the README show a C–O wedge in both panels. Check a new drawing before reusing any reference to its wedge.
 
 **“18 关环生成 19，手性碳的构型变了吗？只要答案。”**
 
@@ -19,6 +19,10 @@ SN2 反转发生在被进攻的碳上。这里 O⁻ 从背面进攻的是连着 
 先找断掉的 C–OTs 键。氧从这根键的背面进攻，TsO⁻ 同时离去。这个末端碳连着两个相同的氢，所以画出产物也分辨不出它的翻转。
 
 再看手性碳伸向氧的实楔。关环前后，这根 C–O 键都朝向你。氧与旁边的 CH₂ 形成新键时，原来的实楔键一直没断。
+
+**“我这里产物的实楔画在连着 CH₂OH 的键上，怎么比较？”**
+
+先认出手性碳上的四个基团。把两个结构转到同一视角，让 H 都指向纸面后方。沿着氧、连着 OH 的碳、被进攻的碳依次看过去，两边的转向相同。换一根键画实楔也能表示同一个构型。
 
 **“先别说答案，给我一点提示。”**
 
@@ -41,6 +45,10 @@ Inversion happens at the carbon under attack. Here the alkoxide attacks the term
 Find the C–OTs bond. The alkoxide attacks that carbon from the opposite side as tosylate leaves. The carbon has two identical hydrogens, so you can't distinguish the inverted arrangement in the product.
 
 Now follow the solid wedge from the neighboring stereocenter to oxygen. That bond points toward you in both drawings. The oxygen keeps this bond and makes a second one to the terminal CH₂, closing the ring.
+
+**“My product has a wedge to CH₂OH instead. How do I compare them?”**
+
+View both centers with H pointing away. Trace the oxygen, the carbon bearing OH, then the carbon that was attacked. They run in the same direction in both views. A different bond can carry the wedge in a drawing of the same configuration.
 
 **“Just a hint, please.”**
 

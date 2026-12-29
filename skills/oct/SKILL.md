@@ -34,6 +34,10 @@ If two paths still fit, choose one observation or change of conditions that woul
 4. Name atoms the reader can find. Prefer “the oxygen still bearing H” or “the carbon bonded to OTs” to internal map numbers. State which bond forms, which breaks, and what happens to charge or stereochemistry. Keep the diagram and explanation in the same order.
 5. Check atoms, isotope labels, hydrogens, net charge and the proposed product. A balanced drawing can still be chemically implausible. Distinguish an official answer, experimental evidence and an inferred mechanism. Never imply an observed intermediate, stereochemical assignment or unique route without evidence.
 
+## Check the explanation against the final picture
+
+Read the student's question again. If a student could still ask the same “why?” after following every arrow, supply the missing reason. Inspect the actual panels before describing a position or a wedge. A renderer can rotate a fragment or choose a different wedge. Identify the same atoms by their neighbors in both panels. If the view changes, explain the chemistry using those connections. Revise any mismatched caption before sharing. If you cannot inspect a picture, keep the explanation independent of the view.
+
 ## Deliver only what helps
 
 Use a short title and put the direct conclusion in `answer` first. Use `notes` to explain what the student needs to see in the figure. Two simultaneous arrows often take three short lines in all, including the answer. Combine related moves or spend an extra line on a difficult inference. Let the chemistry determine the number of notes. Use `reason` only for a distinct point about an intermediate step. Say each idea once.
