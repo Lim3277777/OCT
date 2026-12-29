@@ -1,0 +1,61 @@
+"""Arrow checks on five proposed events from IChO 2022, problem 9.
+
+See the README for the question and marking scheme. Atom labels and arrows
+are supplied here so that this test can run offline without an agent.
+"""
+
+import unittest
+
+from oct_tutor.chemistry import check_step
+
+EVENTS = {
+    "18-alkoxide": (
+        "[CH3:18][O-:19].[OH:1][CH2:2][C@@H:3]([O:4][H:17])[CH2:5][O:6][S:7](=[O:8])(=[O:9])[c:10]1[cH:11][cH:12][c:13]([CH3:14])[cH:15][cH:16]1",
+        "[CH3:18][O:19][H:17].[OH:1][CH2:2][C@@H:3]([O-:4])[CH2:5][O:6][S:7](=[O:8])(=[O:9])[c:10]1[cH:11][cH:12][c:13]([CH3:14])[cH:15][cH:16]1",
+        ["19>17-19", "4-17>4"],
+    ),
+    "alkoxide-19": (
+        "[OH:1][CH2:2][C@@H:3]([O-:4])[CH2:5][O:6][S:7](=[O:8])(=[O:9])[c:10]1[cH:11][cH:12][c:13]([CH3:14])[cH:15][cH:16]1",
+        "[OH:1][CH2:2][C@@H:3]1[CH2:5][O:4]1.[O-:6][S:7](=[O:8])(=[O:9])[c:10]1[cH:11][cH:12][c:13]([CH3:14])[cH:15][cH:16]1",
+        ["4>4-5", "5-6>6"],
+    ),
+    "III-II": (
+        "[OH:1][CH2:2][CH2:3][OH:4].[C:5]([CH3:6])([CH3:7])=[O+:8][CH3:9]",
+        "[OH:1][CH2:2][CH2:3][OH+:4][C:5]([CH3:6])([CH3:7])[O:8][CH3:9]",
+        ["4>4-5", "5-8>8"],
+    ),
+    "I-V": (
+        "[OH:1][CH2:2][CH2:3][O:4][C:5]([CH3:6])([CH3:7])[OH+:8][CH3:9]",
+        "[OH:1][CH2:2][CH2:3][O+:4]=[C:5]([CH3:6])[CH3:7].[OH:8][CH3:9]",
+        ["4>4-5", "5-8>8"],
+    ),
+    "V-IV": (
+        "[OH:1][CH2:2][CH2:3][O+:4]=[C:5]([CH3:6])[CH3:7]",
+        "[OH+:1]1[CH2:2][CH2:3][O:4][C:5]1([CH3:6])[CH3:7]",
+        ["1>1-5", "4-5>4"],
+    ),
+}
+
+
+class ArrowChecks(unittest.TestCase):
+    def test_reference_and_reordered_arrows(self):
+        for event, (before, after, arrows) in EVENTS.items():
+            for moves in (arrows, list(reversed(arrows))):
+                with self.subTest(event=event, moves=moves):
+                    self.assertTrue(check_step(before, after, moves)["balanced"])
+
+    def test_one_changed_arrow(self):
+        counts = {"omitted": 0, "reversed": 0, "wrong_atom": 0}
+        for event, (before, after, arrows) in EVENTS.items():
+            for i, arrow in enumerate(arrows):
+                start, end = arrow.split(">")
+                changes = {"omitted": [], "reversed": [f"{end}>{start}"]}
+                if "-" in start and "-" not in end:
+                    (other,) = set(start.split("-")) - {end}
+                    changes["wrong_atom"] = [f"{start}>{other}"]
+                for kind, replacement in changes.items():
+                    moves = arrows[:i] + replacement + arrows[i + 1 :]
+                    with self.subTest(event=event, change=kind, moves=moves):
+                        self.assertFalse(check_step(before, after, moves)["balanced"])
+                    counts[kind] += 1
+        self.assertEqual(counts, {"omitted": 10, "reversed": 10, "wrong_atom": 5})
