@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "oct-organic-tutor"
-version = "0.2.0"
+version = "0.2.1"
 description = "Explain organic reaction mechanisms with editable structures and electron-flow checks"
 requires-python = ">=3.11"
 readme = "README.md"

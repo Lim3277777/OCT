@@ -199,7 +199,72 @@ def _distance(z, a, b):
     return abs(z - (a + d * max(0, min(1, ((z - a) / d).real)))) if d else abs(z - a)
 
 
-def _arc(src, dst, pos, radius, side, reach, existing, inset, approach):
+def _clear_skeleton(mol, xy):
+    """Reject crossings and atoms on unrelated bonds, even in arrow-free products."""
+
+    def opposite(a, b, c, d):
+        axis = (b - a).conjugate()
+        return (axis * (c - a)).imag * (axis * (d - a)).imag < 0
+
+    edges = [(b.GetBeginAtomIdx(), b.GetEndAtomIdx()) for b in mol.GetBonds()]
+    for i, j in edges:
+        a, b = xy[i], xy[j]
+        if any(_distance(p, a, b) < 10 for k, p in enumerate(xy) if k != i and k != j):
+            return False
+        for k, h in edges:
+            if i >= k or j == k or i == h or j == h:
+                continue
+            c, d = xy[k], xy[h]
+            if opposite(a, b, c, d) and opposite(c, d, a, b):
+                return False
+    return all(abs(a - b) >= 13 for i, a in enumerate(xy) for b in xy[:i])
+
+
+def _open_side(mol, points, ids, moves):
+    """For a buried site, try a different view down one exocyclic single bond."""
+    groups = Chem.GetMolFrags(mol)
+    if len(groups) != 2:
+        return
+    left, right = groups
+    for _, dst in moves:
+        sites = [ids[k] for k in dst]
+        if len(sites) == 2 and sum(i in left for i in sites) == 1:
+            break
+    else:
+        return
+    focus = next(i for i in sites if i in left)
+    origin = points[focus]
+    for bond in mol.GetAtomWithIdx(focus).GetBonds():
+        neighbor = bond.GetOtherAtomIdx(focus)
+        if (
+            bond.IsInRing()
+            or bond.GetBondType() != Chem.BondType.SINGLE
+            or mol.GetAtomWithIdx(neighbor).GetDegree() < 2
+        ):
+            continue
+        cut = Chem.RWMol(mol)
+        cut.RemoveBond(focus, neighbor)
+        branch = next(g for g in Chem.GetMolFrags(cut) if neighbor in g)
+        axis = unit(points[neighbor] - origin)
+        local = {i: points[i] - origin for i in left}
+        for i in branch:
+            local[i] = axis**2 * local[i].conjugate()
+        for angle in range(0, 360, 30):
+            rotation = cmath.exp(1j * math.radians(angle))
+            turned = {i: z * rotation for i, z in local.items()}
+            if any(z.real > 31 and abs(z.imag) < 9 for z in turned.values()):
+                continue
+            edge = max(z.real for z in turned.values())
+            shift = edge + 56 - min(points[i].real for i in right)
+            xy = [
+                turned[i] if i in turned else z + shift - 1j * origin.imag
+                for i, z in enumerate(points)
+            ]
+            offset = complex(50 - min(z.real for z in xy), 88 - min(z.imag for z in xy))
+            yield [z + offset for z in xy], [edge + 28 + offset]
+
+
+def _arc(src, dst, pos, radius, side, reach, existing, inset, approach, charged):
     # A new bond is drawn toward the receiving atom. A pi shift aims at the existing bond.
     a = sum(pos[i] for i in src) / len(src)
     target = next(iter(set(dst) - set(src)), dst[0])
@@ -210,8 +275,8 @@ def _arc(src, dst, pos, radius, side, reach, existing, inset, approach):
     end_dir = unit(-direct * approach + normal)
     dots = ()
     if len(src) == 1:
-        if start_dir.real > 0.7 and start_dir.imag < 0:
-            # The upper-right corner is occupied by a possible superscript.
+        if charged and start_dir.real > 0.7 and start_dir.imag < 0:
+            # Keep the lone pair clear of a charge superscript.
             start_dir = unit(0.18 - 1j)
         mid = a + start_dir * min(radius[src[0]], 6.8)
         dots = (mid - 1.65j * start_dir, mid + 1.65j * start_dir)
@@ -247,6 +312,7 @@ def _curves(mol, points, ids, moves, plus, *, cyclic=False):
             cyclic or mol.GetBondBetweenAtoms(ids[dst[0]], ids[dst[1]]) is not None
         )
         options = []
+        charged = mol.GetAtomWithIdx(ids[src[0]]).GetFormalCharge()
         inset = (
             4.45
             if len(src) == 2
@@ -255,8 +321,19 @@ def _curves(mol, points, ids, moves, plus, *, cyclic=False):
         )
         for side, approach in ((-1, 0.38), (1, 0.38), (-1, 1.15), (1, 1.15)):
             for reach in (1, 1.4, 1.85, 0.72, 0.45):
-                c = _arc(src, dst, pos, radius, side, reach, existing, inset, approach)
-                samples = [c.at(i / 50) for i in range(51)]
+                c = _arc(src, dst, pos, radius, side, reach, existing, inset, approach, charged)
+                # A cubic's speed is bounded by three times its longest control edge.
+                # Keep successive points closer than the accepted bond clearance.
+                longest = max(abs(c.c1 - c.start), abs(c.c2 - c.c1), abs(c.tip - c.c2))
+                count = max(50, math.ceil(3 * longest / 2.8))
+                samples = [c.at(i / count) for i in range(count + 1)]
+                if any(
+                    _distance(z, a, b) < 1.47
+                    for a, b in bonds
+                    for z in samples
+                    if abs(z - (a + b) / 2) < 2 + abs(b - a) / 2
+                ):
+                    continue
                 # Keep the curve off labels, the skeleton and earlier arrows.
                 gap = min(
                     [abs(z - p) - radius[k] + 1.8 for z in samples for k, p in pos.items()]
@@ -271,6 +348,8 @@ def _curves(mol, points, ids, moves, plus, *, cyclic=False):
                     + (0 if (c.c1 + c.c2).imag < (c.tip + c.start).imag else 0.15)
                 )
                 options.append((score, c, samples))
+        if not options:
+            raise _Crowded("An electron arrow would cross a bond.")
         score, c, samples = min(options, key=lambda option: option[0])
         if score > 78:
             raise _Crowded(
@@ -281,7 +360,36 @@ def _curves(mol, points, ids, moves, plus, *, cyclic=False):
     return curves
 
 
-def layout(source: Chem.Mol, moves: list[Move] | None = None) -> Drawing:
+def _orient(xy, marks, ring, reference, groups):
+    """Fit a shared ring before assigning wedges. Never copy stereo from another step."""
+    center = sum(xy[i] for i in ring) / len(ring)
+    offsets = [xy[i] - center for i in ring]
+    fits = []
+    for flip in (False, True):
+        local = [p.conjugate() if flip else p for p in offsets]
+        fit = sum(p.conjugate() * q for p, q in zip(local, reference))
+        fits.append((abs(fit), flip, unit(fit)))
+    _, flip, rotation = max(fits, key=lambda f: f[0])
+    points = [(p.conjugate() if flip else p) * rotation for p in xy + marks]
+    if len(groups) > 1:
+        # Place spectators beside the scaffold, even when the scaffold turns.
+        points = points[: len(xy)]
+        cursor = 0
+        for group in groups:
+            if cursor:
+                points.append(complex(cursor - 28, 0))
+            local = points if ring[0] in group else xy
+            start = min(local[i].real for i in group)
+            middle = sum(local[i].imag for i in group) / len(group)
+            for i in group:
+                points[i] = local[i] + complex(cursor - start, -middle)
+            cursor = max(points[i].real for i in group) + 56
+    shift = complex(50 - min(z.real for z in points), 88 - min(z.imag for z in points))
+    points = [z + shift for z in points]
+    return points[: len(xy)], points[len(xy) :]
+
+
+def layout(source: Chem.Mol, moves: list[Move] | None = None, *, views=None) -> Drawing:
     mol = Chem.Mol(source)
     acidic = [
         a.GetIdx()
@@ -298,16 +406,60 @@ def layout(source: Chem.Mol, moves: list[Move] | None = None) -> Drawing:
         a.SetAtomMapNum(0)
     Chem.Kekulize(mol, clearAromaticFlags=True)
     guide = _fold_diene(mol, ids, moves or [])
-    # Let RDKit try its other 2D depiction engine before rejecting a crowded step.
-    for alternative, turn in ((False, 0), (False, 60), (True, 0), (True, 60), (True, -60)):
-        xy, marks = guide or _arrange(mol, ids, moves or [], alternative=alternative, turn=turn)
+    groups = Chem.GetMolFrags(mol)
+    rings = []
+    if views is not None:
+        labels = {v: k for k, v in ids.items()}
+        main = max(groups, key=len)
+        rings = [
+            tuple(sorted(labels[i] for i in ring))
+            for ring in mol.GetRingInfo().AtomRings()
+            if ring[0] in main and len(ring) >= 5
+        ]
+    shared = next((key for key in (views or {}) if key in rings), None)
+    if shared:
+        owner = {i: n for n, group in enumerate(groups) for i in group}
+        separate = all(len({owner[ids[k]] for k in src + dst}) == 1 for src, dst in moves or [])
+
+    def candidates():
+        if guide:
+            yield guide
+            return
+        turns = (0, 60, -60) if moves and len(groups) > 1 else (0,)
+        for alternative in (False, True):
+            for turn in turns:
+                yield _arrange(mol, ids, moves or [], alternative=alternative, turn=turn)
+        if moves:
+            for turn in turns:
+                points, _ = _arrange(mol, ids, moves, alternative=True, turn=turn)
+                yield from _open_side(mol, points, ids, moves)
+
+    problem = _Crowded("Overlapping atoms or bonds. Try a less crowded view of the structure.")
+    for xy, marks in candidates():
+        if not _clear_skeleton(mol, xy):
+            continue
+        if shared and not guide:
+            aligned, signs = _orient(
+                xy, marks, [ids[k] for k in shared], views[shared], groups if separate else ()
+            )
+            try:
+                curves = _curves(mol, aligned, ids, moves or [], signs)
+            except _Crowded:
+                pass
+            else:
+                xy, marks = aligned, signs
+                break
         try:
             curves = _curves(mol, xy, ids, moves or [], marks, cyclic=guide is not None)
-        except _Crowded:
-            if guide or turn == -60:
-                raise
+        except _Crowded as error:
+            problem = error
             continue
         break
+    else:
+        raise problem
+    for key in rings:
+        center = sum(xy[ids[k]] for k in key) / len(key)
+        views.setdefault(key, [xy[ids[k]] - center for k in key])
     conf = mol.GetConformer()
     for i, z in enumerate(xy):
         conf.SetAtomPosition(i, (z.real / 20, -z.imag / 20, 0))

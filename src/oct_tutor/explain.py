@@ -37,11 +37,11 @@ class Event(BaseModel):
             raise ValueError("Use nonempty notes that explain the result.")
         return self
 
-    def diagrams(self):
+    def diagrams(self, views=None):
         step = verify(self.before, self.after, self.moves)
         if self.kind == "resonance" and any(0 in (b["before"], b["after"]) for b in step.changes):
             raise ValueError("Resonance contributors must have the same sigma connections.")
-        return layout(step.before, step.arrows), layout(step.after)
+        return layout(step.before, step.arrows, views=views), layout(step.after, views=views)
 
 
 def _b64(data):
@@ -61,7 +61,7 @@ def _panel(event, pair, cn, answer):
     sizes = [f.size for f in pair]
     width_a, width_b = a.size[0], b.size[0]
     high = max(h for w, h in sizes)
-    stacked = width_a + width_b > 2600
+    stacked = width_a + width_b > 2600 or max(width_a, width_b) > 1600
     if stacked:
         scale = min(0.36, 850 / max(width_a, width_b), 480 / high)
         view = "stack"
@@ -112,7 +112,8 @@ def explain_mechanism(
     path = destination(output, ".html")
     if not title.strip() or not answer.strip() or not events:
         raise ValueError("Supply a title, conclusion and events to draw.")
-    pairs = [event.diagrams() for event in events]
+    views = {}
+    pairs = [event.diagrams(views) for event in events]
     cn = language == "zh"
     lang = "zh-Hans" if cn else "en"
     sections = []

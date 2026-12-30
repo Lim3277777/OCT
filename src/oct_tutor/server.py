@@ -14,7 +14,9 @@ server = MCPServer(
         "from any follow-up. Use direct prose and descriptive headings without invented dialogue. "
         "For a hint, stop before the answer. For a full mechanism, retain the skeleton, show "
         "intermediates and proton transfers, and explain why "
-        "the indicated bonds change. A balanced proposal alone cannot establish a pathway."
+        "the indicated bonds change. Keep the final product visible in any summary. "
+        "Check preview_engine before naming a renderer. A balanced proposal alone cannot "
+        "establish a pathway."
     ),
 )
 server.tool()(inspect_structure)

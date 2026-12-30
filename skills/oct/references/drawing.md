@@ -49,6 +49,8 @@ If a problem leaves the proton acceptor unspecified, describe the net proton los
 
 ## Check the result
 
+- Read the returned `preview_engine`. OCT normally previews with RDKit. If the student asked for ChemDraw, use a configured ChemDraw renderer or provide editable CDXML and say which preview you checked. Do not take over or restart the student's editor to make a preview.
+- When making a handout, keep the product of the last step visible. The arrow panel shows the structure **before** the change. Use the paired result panel for the product, including its final charge and any specified stereochemistry. Give crowded steps their own row or page.
 - Match every intermediate to the next starting structure. Account for introduced reagents, leaving groups, charge, hydrogens and isotope labels. A balanced step alone cannot establish the pathway, stereochemistry or continuity of a sequence.
 - Keep the shared skeleton in the same orientation and at a common scale where possible. Follow all four substituents through rotations before claiming retention or inversion. Verify any wedge, charge, label or comparison named in the text against the actual drawing.
 - If the wedge moves to another bond, compare the arrangement of the same four groups in a common view. The wedge can change even when the stereocenter retains its geometry. If the stereochemistry is unspecified, say what remains undetermined. When the text assumes a viewing angle the output lacks, regenerate the page with a description that names the groups.
