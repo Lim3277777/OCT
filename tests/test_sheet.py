@@ -32,7 +32,9 @@ class AnswerSheet(unittest.TestCase):
                 page = html.fromstring(text)
                 self.assertEqual(result["electron_pairs"], 2)
                 self.assertEqual(page.get("lang"), tag)
-                self.assertEqual(page.findtext(".//header/div/strong"), "Organic Chemistry Tutor")
+                self.assertEqual(
+                    page.findtext(".//header/div/strong"), "OCT · Organic Chemistry Tutor"
+                )
                 self.assertEqual(page.findtext(".//header/b"), "<test>")
                 self.assertEqual(len(page.xpath("//figure//img")), 2)
                 self.assertTrue(

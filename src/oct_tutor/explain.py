@@ -132,8 +132,8 @@ def explain_mechanism(
     html = f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>{escape(title)} · Organic Chemistry Tutor</title><style>{css}</style></head><body><main>
-<header><div>{brand}<strong>Organic Chemistry Tutor</strong></div><b>{escape(context)}</b></header>
+<title>{escape(title)} · OCT · Organic Chemistry Tutor</title><style>{css}</style></head><body><main>
+<header><div>{brand}<strong>OCT · Organic Chemistry Tutor</strong></div><b>{escape(context)}</b></header>
 {given}<h1>{escape(title)}</h1>
 {"".join(sections)}</main></body></html>"""
     save(path, html.encode("utf-8"))

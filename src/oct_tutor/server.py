@@ -8,7 +8,7 @@ from .layout import layout
 from .render import deliver
 
 server = MCPServer(
-    "Organic Chemistry Tutor",
+    "OCT · Organic Chemistry Tutor",
     instructions=(
         "Address the student's own question in their language. Keep the printed task separate "
         "from any follow-up. For a hint, stop before the answer. For a mechanism, explain why "

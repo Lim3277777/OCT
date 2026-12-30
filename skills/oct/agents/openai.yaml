@@ -1,5 +1,5 @@
 interface:
-  display_name: "Organic Chemistry Tutor"
+  display_name: "OCT · Organic Chemistry Tutor"
   short_description: "Explain how a reaction works or check a curved arrow"
   icon_small: "./assets/oct.png"
   icon_large: "./assets/oct.png"

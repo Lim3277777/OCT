@@ -2,19 +2,23 @@
 
 Use these to judge how much explanation is useful. Keep each reply tied to the question immediately above it.
 
-## When a question gives a reaction and asks for something else
+## From a general reaction to a specific product
 
-**题目在算反应速率。我想问的是，烯醇 B 跟 I₂ 反应，为什么碘接在末端那个碳上？**
+**我不知道这叫什么反应。两分子丁醛在碱里缩合，哪两个碳连起来？**
 
-B 中氧上的孤对电子能与相邻的 C=C 共轭，使双键末端的 CH₂ 电子云密度较高。末端碳和 I₂ 中的一个碘原子成键，另一个碘原子带着 I–I 键的电子对离去，生成 I⁻。
+一分子丁醛失去醛基旁边的一个氢，形成烯醇负离子。刚失去氢的那个碳和另一分子丁醛的羰基碳成键。这一步叫羟醛加成。
 
-**那羟基怎么变回羰基的？**
+**那为什么最后有个乙基支链？**
 
-形成 C–I 键的同时，氧上的孤对电子形成 C=O 的 π 键。这时氢还连在氧上，氧带一个正电荷。氧失去这个质子，就得到题里的酮 C。
+把第一分子的醛基碳记作 1 号，旁边的碳就是 2 号。新键从 2 号碳接到第二分子。沿新键数下去，主链一共有六个碳。第一分子剩下的两个碳还连在 2 号碳上，正好是乙基。
 
-**So does the iodine concentration affect the rate?**
+**I can see two amides in E. Just give me a hint for the Passerini question.**
 
-At high iodine concentrations, each molecule of B reacts almost as soon as it forms. The supply of B sets the rate, so adding more iodine has little effect. At low iodine concentrations, B has time to convert back to A. The rate then depends on how often B encounters iodine.
+Find the carbon bearing the acetate group. Which amide carbonyl is directly bonded to that carbon?
+
+**Why does that help?**
+
+The original aldehyde carbon forms a bond to the isocyanide carbon. That same pair of carbons ends up side by side in E. The first now bears the acetate group and the second is the carbonyl carbon of the new amide.
 
 ## When a rule seems to give the wrong result
 
