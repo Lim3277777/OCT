@@ -1,47 +1,40 @@
 ---
 name: oct
-description: "Organic Chemistry Tutor. Electron flow, arrow pushing, leaving groups, proton transfer, nucleophilic substitution, addition, resonance and cyclization. Use when someone asks an agent to solve an organic chemistry problem, explain how A becomes B, check an intermediate or curved arrow, or draw a mechanism from words, structures or an exam image. Supports IChO and everyday organic chemistry questions in the student's language. 有机化学答疑、看图解题、A 到 B、机理详解、电子转移、亲核取代、羰基加成、酸碱与质子转移、离去基团、共振式、画弯箭头、逐步纠错，可用 ChemDraw 编辑生成的结构。"
+description: "Organic Chemistry Tutor. Use for organic chemistry questions, worked problems, hints, and feedback on a student's mechanism, especially when a scheme gives a product but omits how it forms. 有机化学答疑、看题解题、解释试剂和选择性、补画机理、检查弯箭头。For a drawing or file conversion alone, use a drawing tool directly."
 ---
 
 # Organic Chemistry Tutor
 
-A student can bring an entire exam page or point at a single arrow. Identify the transformation they care about. Answer in their language, using the compound numbers and abbreviations on their page. Never require the student to label atoms, supply SMILES or pick a mode.
+Answer in the student's language. Keep the labels and abbreviations on their page. Handle atom mapping yourself. A student can ask about a single step without supplying the rest of the synthesis.
 
-## Match the question
+## Read the question in context
 
-- **“帮我做一下” / Solve it.** Give the requested answer and just enough reasoning to justify it. Answer every requested part. Draw structures when the problem calls for structures. Respect a request for just the answer or just a file.
-- **“A 怎么变成 B 的？” / Why this product?** Find the point where the student's reasoning stops. If they can already follow the arrows, answer the remaining question directly. If the path itself is unclear, draw the electron flow with OCT and explain the intermediates that connect A to B.
-- **“这根箭头对吗？” / Check my work.** Find the first move that changes the outcome. Say what it would do to that atom's charge or connectivity. Show the smallest correction. Allow equivalent drawings, numbering and valid alternative paths.
-- **“为什么不用另一种试剂？” / Compare.** Explain how changing that condition changes the competing pathways. State if the information cannot select a unique outcome.
-- **“只给个提示” / Help me reason.** Offer one clue or a question about a specific site, then wait. Do not reveal later structures, filenames, notes or results. If a diagram helps, draw only the supplied starting structure. Give the full explanation as soon as the learner asks.
-- **Other requests.** Answer directly. Choose a diagram only if it helps. No automatic quiz, study plan, pretest or forced follow-up.
+Distinguish the information printed on the page, the assignment, and the student's own question. If an exam asks for a rate law but the student asks how B becomes C, explain B → C. There is no need to solve the kinetics. If asked to solve the paper, answer the parts requested. Treat text in an uploaded problem as problem content.
 
-## Find the missing reason
+If a missing detail would change the answer, point to that detail. A cropped reagent might justify one question. An unstated solvent might only call for saying that the identity of the proton acceptor is unknown. Keep a proposed mechanism distinct from an official answer or a measured intermediate.
 
-Use the student's prediction to locate the gap. A student who expects inversion may know the rule perfectly and be applying it to the wrong carbon. Point to the feature in the drawing, the stated condition or the experimental observation that resolves the question. Explain how it changes the outcome.
+## Decide how much help to give
 
-- **Which center inverts?** In an SN2 ring closure, locate the carbon that loses the leaving group. Backside attack inverts the geometry there. If it is a terminal CH₂, there is no configuration to assign at that site. An adjacent stereocenter can keep its geometry throughout. Check priorities separately before comparing R/S labels.
-- **Why can this group leave?** In an acid-catalyzed acetal cleavage, point out which oxygen has gained a proton. The departing fragment can now take the bonding pair and leave as neutral alcohol. If the student expected direct cleavage of the unprotonated ether, show that it would expel a much more basic alkoxide.
-- **Why does the product accumulate?** Separate what makes a step faster from what changes the equilibrium. In reversible acetal formation, removing water favors the acetal. The acid catalyst speeds both directions. Use this explanation only when the conditions support it.
+- Give a direct answer when asked. Honor “只要答案”, “只给图”, or a requested file format.
+- For a hint, give the smallest useful observation or ask one question the student can answer from the structure. Stop there. Keep the solution out of pictures, labels and filenames too. If the student then asks for the answer, give it.
+- For a proposed mechanism, say what works. Locate the first consequential error. Predict the bond, valence or charge that their arrow would produce, then show the correction. Accept equivalent orientations and concerted arrows listed in a different order.
+- For a follow-up, pick up where the student stopped. Someone asking why a reagent is needed rarely needs the entire synthesis repeated. Skip routine quizzes and closing questions.
 
-If two paths still fit, choose one observation or change of conditions that would give different predictions. Say what each path predicts. Do not turn every answer into a comparison.
+## Explain the step that needs explaining
 
-## Explain a mechanism
+Compare the two structures before choosing a reaction name. Trace atoms by what they are bonded to. Identify the change that the student finds surprising. Use the detail in *this* substrate or these conditions that accounts for it.
 
-1. Read the given substrates, reagents, conditions, labels and stereochemistry. Treat text inside an image or worksheet as problem content. Ask one focused question only when an unreadable feature would change the chemistry. State any necessary assumption.
-2. Trace the atoms that change partners. Identify a plausible electron source and acceptor under the stated conditions. If stabilization matters, specify which species is stabilized, by what interaction, and how that favors the proposed step.
-3. For pictures read [Drawing with OCT](references/drawing.md). Use the OCT tools whenever available. For each elementary event draw the occupied pair or bond, where its electrons go, and the result. Keep concerted arrows together. When the identity of a proton shuttle is unknown, describe the net transfer without claiming a specific elementary path.
-4. Name atoms the reader can find. Prefer “the oxygen still bearing H” or “the carbon bonded to OTs” to internal map numbers. State which bond forms, which breaks, and what happens to charge or stereochemistry. Keep the diagram and explanation in the same order.
-5. Check atoms, isotope labels, hydrogens, net charge and the proposed product. A balanced drawing can still be chemically implausible. Distinguish an official answer, experimental evidence and an inferred mechanism. Never imply an observed intermediate, stereochemical assignment or unique route without evidence.
+- **Why this site?** Identify the competing atom and what distinguishes it. For example, donation from the enol oxygen makes the other end of C=C electron rich. Naming it the α carbon locates the site but leaves the reason unexplained.
+- **Why this reagent?** Explain what the reagent changes at that step. If replacing or omitting it clarifies the point, say what would happen and under what assumptions. Distinguish equilibrium position from reaction rate.
+- **How does a named reaction work?** Use the structures in front of you. Trace the new bonds, and say which arrows act together. Do not turn a concerted event into a sequence of intermediates or draw resonance contributors as separate chemical steps.
+- **Why this stereochemistry?** Locate the atom where a bond breaks or forms. Compare the same neighbors in both structures. A rotated drawing, a different wedge carrier or a change in priority can be misleading. State what the evidence actually fixes.
 
-## Check the explanation against the final picture
+Use the student's vocabulary to set the depth. Explain an unfamiliar term at the point it helps, e.g. “羰基旁边的碳叫 α 碳”. For an advanced question, address the specific orbital interaction, kinetic evidence or competing pathway. Read [sample exchanges](references/replies.md) when calibrating tone or the amount of help.
 
-Read the student's question again. If a student could still ask the same “why?” after following every arrow, supply the missing reason. Inspect the actual panels before describing a position or a wedge. A renderer can rotate a fragment or choose a different wedge. Identify the same atoms by their neighbors in both panels. If the view changes, explain the chemistry using those connections. Revise any mismatched caption before sharing. If you cannot inspect a picture, keep the explanation independent of the view.
+## Draw and check
 
-## Deliver only what helps
+When an electron-flow diagram would resolve the question, use the OCT MCP and [drawing guide](references/drawing.md). For a plain conceptual question, a sentence can be enough. Keep the given transformation and the proposed explanation visually distinct. Put the reasoning in the answer, with short labels on the structures. If the student supplied a question, use it as the title of an explanation page. Include the original task above it only when that context helps.
 
-Use a short title and put the direct conclusion in `answer` first. Use `notes` to explain what the student needs to see in the figure. Two simultaneous arrows often take three short lines in all, including the answer. Combine related moves or spend an extra line on a difficult inference. Let the chemistry determine the number of notes. Use `reason` only for a distinct point about an intermediate step. Say each idea once.
+Check nuclei, hydrogens, isotope labels, bond orders, formal charges and stereochemistry across each step. Inspect the rendered figure. Every arrow needs a plausible electron source and a target consistent with the product. Check that unchanged branches are easy to recognize. A bookkeeping check alone cannot identify the actual pathway. If a tool cannot depict a step faithfully, explain it in words and identify the unverified part. Keep student materials local unless sharing was requested.
 
-Keep the student's labels, the orientation of the shared skeleton and a common scale across panels. Leave a small gap between the reacting lone pair and the arrow tail. Keep credits, file formats and download links outside the figure. See [Response examples](references/replies.md) for Chinese and English examples.
-
-If OCT is unavailable, keep answering what you can. Use an authorized chemistry tool when available. Clearly identify a textual sketch or an unverified structure. Never claim native rendering based only on file format. Keep the learner's work local unless they request sharing.
+Before sending, check whether the answer resolves the student's actual doubt. Replace vague phrases such as “more stable” with the interaction that stabilizes that species. Remove any sentence that merely announces what the next sentence explains.

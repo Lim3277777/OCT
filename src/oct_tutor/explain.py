@@ -105,8 +105,9 @@ def explain_mechanism(
     output: str,
     language: Literal["zh", "en"] = "en",
     context: str = "",
+    problem: str = "",
 ) -> dict[str, object]:
-    """Create one offline HTML answer with electron-flow diagrams. Use the student’s question for title. The final panel leads with answer. Use notes to connect visible evidence to the outcome. Explain all relevant moves, grouping arrows that act together."""
+    """Create an offline page with electron-flow diagrams. Use title for the student's question and answer for the direct explanation. Optional context is a short source label. If a student asks about a step in a longer problem, summarize the original task in problem, separately from the follow-up. Group concerted arrows together."""
     path = destination(output, ".html")
     if not title.strip() or not answer.strip() or not events:
         raise ValueError("Supply a question, a direct answer and the events to draw.")
@@ -127,12 +128,13 @@ def explain_mechanism(
         if logo.is_file()
         else ""
     )
+    given = f'<p class="problem">{escape(problem.strip())}</p>' if problem.strip() else ""
     html = f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>{escape(title)} · Organic Chemistry Tutor</title><style>{css}</style></head><body><main>
 <header><div>{brand}<strong>Organic Chemistry Tutor</strong></div><b>{escape(context)}</b></header>
-<h1>{escape(title)}</h1>
+{given}<h1>{escape(title)}</h1>
 {"".join(sections)}</main></body></html>"""
     save(path, html.encode("utf-8"))
     return {

@@ -130,10 +130,29 @@ def _label(node, a, size):
         )
 
 
+def _unspecified_oh(mol):
+    """An explicit proton on C=OH+ can otherwise imply an unassigned E/Z choice."""
+    carriers = set()
+    for candidate in Chem.FindPotentialStereo(Chem.Mol(mol)):
+        if (
+            candidate.type != Chem.StereoType.Bond_Double
+            or candidate.specified != Chem.StereoSpecified.Unspecified
+        ):
+            continue
+        bond = mol.GetBondWithIdx(candidate.centeredOn)
+        for atom in (bond.GetBeginAtom(), bond.GetEndAtom()):
+            if atom.GetAtomicNum() == 8 and atom.GetFormalCharge() == 1:
+                for link in atom.GetBonds():
+                    if link.GetOtherAtom(atom).GetAtomicNum() == 1:
+                        carriers.add(link.GetIdx())
+    return carriers
+
+
 def write(drawing) -> str:
     from .chemistry import identity
 
     mol, points = drawing.mol, drawing.xy
+    unassigned = _unspecified_oh(mol)
     visible = points + drawing.plus + [c.at(i / 20) for c in drawing.curves for i in range(21)]
     bb = _box(visible, 24)
     root = _root(bb)
@@ -170,6 +189,8 @@ def write(drawing) -> str:
             display = BOND_DIR_TO_DISPLAY.get(bond.GetBondDir())
             if display:
                 attrs["Display"] = display
+            elif bond.GetIdx() in unassigned:
+                attrs["Display"] = "Wavy"
             etree.SubElement(frag, "b", **attrs)
     for p in drawing.plus:
         t = etree.SubElement(

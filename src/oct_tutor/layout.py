@@ -39,6 +39,76 @@ def unit(z):
     return z / abs(z) if abs(z) > 0.0001 else 1 + 0j
 
 
+def _fold_diene(mol, ids, moves):
+    """Show the s-cis arrangement in an acyclic [4+2] teaching diagram."""
+    if len(moves) != 3 or len(Chem.GetMolFrags(mol)) != 2:
+        return None
+    if any(len(src) != 2 or len(dst) != 2 for src, dst in moves):
+        return None
+    partners = {}
+    forming = {}
+    middle = []
+    for src, dst in moves:
+        i, j = (ids[k] for k in src)
+        bond = mol.GetBondBetweenAtoms(i, j)
+        if (
+            not bond
+            or bond.GetBondTypeAsDouble() != 2
+            or bond.IsInRing()
+            or bond.GetStereo() != Chem.BondStereo.STEREONONE
+        ):
+            return None
+        partners.update({i: j, j: i})
+        a, b = (ids[k] for k in dst)
+        if edge := mol.GetBondBetweenAtoms(a, b):
+            if edge.IsInRing() or edge.GetBondTypeAsDouble() != 1:
+                return None
+            middle.append((a, b))
+        else:
+            forming.update({a: b, b: a})
+    if len(middle) != 1 or len(partners) != 6 or len(forming) != 4:
+        return None
+    b, c = middle[0]
+    if b not in partners or c not in partners:
+        return None
+    a, d = partners[b], partners[c]
+    if a not in forming or d not in forming or partners.get(forming[a]) != forming[d]:
+        return None
+    # Pin only the six participating atoms. Let RDKit place substituents.
+    from rdkit.Geometry import Point2D
+
+    order = (a, b, c, d, forming[d], forming[a])
+    diene = next(group for group in Chem.GetMolFrags(mol) if b in group)
+    if len(set(order)) != 6 or forming[d] in diene:
+        return None
+    guide = [
+        (0, 1),
+        (-math.sqrt(0.75), 0.5),
+        (-math.sqrt(0.75), -0.5),
+        (0, -1),
+        (2.8, -0.5),
+        (2.8, 0.5),
+    ]
+    template = {i: Point2D(1.5 * x, 1.5 * y) for i, (x, y) in zip(order, guide)}
+    rdDepictor.Compute2DCoords(mol, coordMap=template, canonOrient=False, bondLength=1.5)
+    points = [complex(x, -y) * 20 for x, y, _ in mol.GetConformer().GetPositions()]
+    # Avoid the unattached-fragment spacing RDKit may apply after fitting.
+    for group in Chem.GetMolFrags(mol):
+        fixed = [i for i in group if i in template]
+        if not fixed:
+            return None
+        j = fixed[0]
+        shift = complex(template[j].x, -template[j].y) * 20 - points[j]
+        for i in group:
+            points[i] += shift
+    if any(abs(p - 42) < 19 for p in points) or any(
+        abs(points[i] - points[j]) < 20 for i in diene for j in range(len(points)) if j not in diene
+    ):
+        return None
+    origin = complex(50 - min(p.real for p in points), 88 - min(p.imag for p in points))
+    return [z + origin for z in points], [origin + 42]
+
+
 def _arrange(mol, ids, moves):
     # Turn the two partners to face one another without reflecting a stereocenter.
     rdDepictor.Compute2DCoords(mol, bondLength=1.5)
@@ -53,6 +123,9 @@ def _arrange(mol, ids, moves):
         if not any(a in g and b in g for g in groups):
             anchor = {a, b}
             break
+    # Keep spectator ions out of the gap that a transfer has to cross.
+    if anchor:
+        groups.sort(key=lambda group: anchor.isdisjoint(group))
     points = [0j] * len(raw)
     cursor = 50
     plus = []
@@ -61,7 +134,7 @@ def _arrange(mol, ids, moves):
         focus = next((i for i in g if i in anchor), None)
         rotate = 1
         base = center
-        if focus is not None and len(groups) == 2:
+        if focus is not None:
             base = raw[focus]
             if abs(base - center) > 1:
                 rotate = (1 if k == 0 else -1) / unit(base - center)
@@ -123,7 +196,7 @@ def _arc(src, dst, pos, radius, side, reach, existing, inset, approach):
     return Curve(start, start + start_dir * height, tip + end_dir * height, tip, dots)
 
 
-def _curves(mol, points, ids, moves, plus):
+def _curves(mol, points, ids, moves, plus, *, cyclic=False):
     pos = {k: points[v] for k, v in ids.items()}
     small = {i for g in Chem.GetMolFrags(mol) if len(g) <= 2 for i in g}
     radius = {
@@ -138,7 +211,9 @@ def _curves(mol, points, ids, moves, plus):
     paths = []
     curves = []
     for src, dst in moves:
-        existing = len(dst) == 2 and mol.GetBondBetweenAtoms(ids[dst[0]], ids[dst[1]]) is not None
+        existing = len(dst) == 2 and (
+            cyclic or mol.GetBondBetweenAtoms(ids[dst[0]], ids[dst[1]]) is not None
+        )
         options = []
         inset = (
             4.45
@@ -190,8 +265,10 @@ def layout(source: Chem.Mol, moves: list[Move] | None = None) -> Drawing:
     for a in mol.GetAtoms():
         a.SetAtomMapNum(0)
     Chem.Kekulize(mol, clearAromaticFlags=True)
-    points, plus = _arrange(mol, ids, moves or [])
+    guide = _fold_diene(mol, ids, moves or [])
+    points, plus = guide or _arrange(mol, ids, moves or [])
     for i, z in enumerate(points):
         mol.GetConformer().SetAtomPosition(i, (z.real / 20, -z.imag / 20, 0))
     Chem.WedgeMolBonds(mol, mol.GetConformer())
-    return Drawing(mol, points, _curves(mol, points, ids, moves or [], plus), plus)
+    curves = _curves(mol, points, ids, moves or [], plus, cyclic=guide is not None)
+    return Drawing(mol, points, curves, plus)

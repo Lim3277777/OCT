@@ -1,77 +1,71 @@
-# Answer the question the student asked
+# Examples of student questions
 
-These are sample exchanges. Match the labels, viewing angle and level of detail to the student's drawing.
+Use these to judge how much explanation is useful. Keep each reply tied to the question immediately above it.
 
-## Ring closure · IChO 2022, 9.3
+## When a question gives a reaction and asks for something else
 
-The ring closure starts from the alkoxide formed when the secondary alcohol in 18 loses a proton. The chain reads HOCH₂–CH(O⁻)–CH₂OTs. The aligned illustrations in the README show a C–O wedge in both panels. Check a new drawing before reusing any reference to its wedge.
+**题目在算反应速率。我想问的是，烯醇 B 跟 I₂ 反应，为什么碘接在末端那个碳上？**
 
-**“18 关环生成 19，手性碳的构型变了吗？只要答案。”**
+B 中氧上的孤对电子能与相邻的 C=C 共轭，使双键末端的 CH₂ 电子云密度较高。末端碳和 I₂ 中的一个碘原子成键，另一个碘原子带着 I–I 键的电子对离去，生成 I⁻。
 
-没变。
+**那羟基怎么变回羰基的？**
 
-**“可这一步是 SN2，为什么没翻转？”**
+形成 C–I 键的同时，氧上的孤对电子形成 C=O 的 π 键。这时氢还连在氧上，氧带一个正电荷。氧失去这个质子，就得到题里的酮 C。
 
-SN2 反转发生在被进攻的碳上。这里 O⁻ 从背面进攻的是连着 OTs 的末端 CH₂。你看的手性碳在它旁边，关环时它的四根键都保留了。
+**So does the iodine concentration affect the rate?**
 
-**“那图上怎么看出反转发生在哪儿？”**
+At high iodine concentrations, each molecule of B reacts almost as soon as it forms. The supply of B sets the rate, so adding more iodine has little effect. At low iodine concentrations, B has time to convert back to A. The rate then depends on how often B encounters iodine.
 
-先找断掉的 C–OTs 键。氧从这根键的背面进攻，TsO⁻ 同时离去。这个末端碳连着两个相同的氢，所以画出产物也分辨不出它的翻转。
+## When a rule seems to give the wrong result
 
-再看手性碳伸向氧的实楔。关环前后，这根 C–O 键都朝向你。氧与旁边的 CH₂ 形成新键时，原来的实楔键一直没断。
+**这个环氧化物是通过 SN2 关环的，为什么原来的手性碳没反转？**
 
-**“我这里产物的实楔画在连着 CH₂OH 的键上，怎么比较？”**
+发生取代的是带离去基团的那个 CH₂。氧从背面进攻这个碳，原来的手性碳在它旁边。关环过程中，手性碳与四个取代基的连接和相对空间排列都保留了。
 
-先认出手性碳上的四个基团。把两个结构转到同一视角，让 H 都指向纸面后方。沿着氧、连着 OH 的碳、被进攻的碳依次看过去，两边的转向相同。换一根键画实楔也能表示同一个构型。
+**So where did the inversion go?**
 
-**“先别说答案，给我一点提示。”**
+It occurs at the CH₂ carbon. The two hydrogens are identical, so the product drawing alone can't distinguish their positions. Replacing one with deuterium would let you track the inversion.
 
-找出连着 OTs 的那个碳，看看它是不是实楔窄端的那个碳。
+## When the student wants to work it out
 
-**“我从 OTs 的氧画了一根箭头指向碳，哪里错了？”**
+**丁二烯和乙烯成环，只提示一下双键在哪里。**
 
-你找对了离去基团，箭头方向画反了。断键时，电子对跟着氧走。把箭尾放在 C–OTs 键上，箭头指向直接连着碳的那个氧。
+先标出丁二烯的两个末端碳。它们分别和乙烯成键后，丁二烯中哪两个碳还各缺一根键？
 
-**“Does the stereocenter in 18 invert? Just the answer.”**
+**直接告诉我吧。**
 
-No. It retains its configuration.
+双键在丁二烯原来的两个内侧碳之间。两端的碳各新形成了一根 C–C 单键，已经满足四价。中间两个碳再共用一对电子，就形成了环里的双键。
 
-**“Why? I thought SN2 meant inversion.”**
+**Do the three arrows mean three steps?**
 
-Inversion happens at the carbon under attack. Here the alkoxide attacks the terminal CH₂ bearing OTs. The stereocenter is one carbon over, and all four of its bonds stay intact.
+All three arrows belong to one step. The two ends of the diene bond to ethene as the new π bond forms between the two inner carbons. There is no intermediate to draw after just the first arrow.
 
-**“Where can I see the inversion in the drawing?”**
+## When one arrow is missing
 
-Find the C–OTs bond. The alkoxide attacks that carbon from the opposite side as tosylate leaves. The carbon has two identical hydrogens, so you can't distinguish the inverted arrangement in the product.
+**我用 CN⁻ 的碳进攻乙醛的羰基碳，老师说少画了一根箭头。**
 
-Now follow the solid wedge from the neighboring stereocenter to oxygen. That bond points toward you in both drawings. The oxygen keeps this bond and makes a second one to the terminal CH₂, closing the ring.
+还需要从 C=O 的 π 键画一根弯箭头指向氧。否则羰基碳在形成新 C–C 键后就有五根键了。氧得到这对电子，先生成带负电的醇盐。
 
-**“My product has a wedge to CH₂OH instead. How do I compare them?”**
+**Could I start that arrow on the oxygen?**
 
-View both centers with H pointing away. Trace the oxygen, the carbon bearing OH, then the carbon that was attacked. They run in the same direction in both views. A different bond can carry the wedge in a drawing of the same configuration.
+That would use a lone pair on oxygen. The electrons you need to move are in the C=O π bond. Start the arrow on that bond and end it on oxygen.
 
-**“Just a hint, please.”**
+## When a name does little to explain the product
 
-Compare the carbon bearing OTs with the carbon at the narrow end of the wedge.
+**为什么羟醛加成会多出一个羟基？拿两分子乙醛举例。**
 
-**“I drew an arrow from the tosylate oxygen toward the carbon. Is that right?”**
+一分子乙醛形成烯醇负离子后，它的 α 碳与另一分子乙醛的羰基碳成键。第二分子的 C=O 变成 C–O⁻，氧再接受一个质子就成了羟基。第一分子的醛基保留下来，所以产物 CH₃CH(OH)CH₂CHO 同时有羟基和醛基。
 
-You found the leaving group. Reverse that arrow. The departing oxygen takes the electron pair from the C–OTs bond, so start on the bond and point to the oxygen attached to that carbon.
+**Where does the new carbon–carbon bond come from in an aldol addition?**
 
-## Loss of methanol · IChO 2022, 9.4
+The enolate of one aldehyde supplies the nucleophilic carbon. That carbon bonds to the carbonyl carbon of a second aldehyde. In the product, the new bond connects the carbon next to the surviving aldehyde group to the carbon bearing OH.
 
-**“从 I 到 V，为什么离去的是甲醇？”**
+## When a reagent has more than one possible role
 
-看 I 中连着甲基的氧。它已经接受了一个质子，带一个正电荷。中心碳与这个氧之间的键断开时，氧收回这对电子，正好以中性甲醇的形式离去。
+**酯化时多加一点酸，平衡时酯就会更多吗？**
 
-**“能不能省掉质子化这一步？”**
+如果酸只起催化作用，温度和其他条件都相同，加酸会让正、逆反应都加快，平衡组成不变。若用浓硫酸吸水，水的活度也会下降，这才有利于平衡向生成酯的方向移动。
 
-照刚才的方式断键，没接受质子的 –OCH₃ 就会带着负电荷离去，生成 CH₃O⁻。它是强碱，比甲醇难离去得多。图上另一根弯箭头也很重要。甲醇离去的同时，旁边的醚氧给出一对电子，与中心碳形成 π 键，得到 V。
+**Why does an acid catalyst help at all?**
 
-**“Why does intermediate I lose methanol on the way to V?”**
-
-Look at the oxygen bonded to the methyl group in I. It has already picked up a proton and carries a positive charge. When it takes the electron pair from its bond to the central carbon, it leaves as neutral methanol.
-
-**“Could we skip protonation?”**
-
-Try breaking the same bond with an unprotonated –OCH₃ group. You'd have to expel methoxide, CH₃O⁻. It's a strong base and a much poorer leaving group than methanol. The second arrow accounts for the new double bond in V. As methanol leaves, the adjacent ether oxygen donates a lone pair to form a π bond to the central carbon.
+Protonating the carbonyl oxygen makes the carbonyl carbon more electrophilic, so the alcohol can add more readily. A later proton transfer lets a hydroxyl group leave as water.

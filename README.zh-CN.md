@@ -1,30 +1,54 @@
-<p align="center"><img src="skills/oct/assets/oct.png" width="138" alt="Organic Chemistry Tutor"></p>
+<p align="center"><img src="skills/oct/assets/oct.png" width="138" alt="OCT"></p>
 
-# Organic Chemistry Tutor
+<h1 align="center">Organic Chemistry Tutor</h1>
 
-[English](README.md) · **简体中文**
+<p align="center"><a href="README.md">English</a> · <strong>简体中文</strong></p>
 
-> 前面几步我都看懂了。从 I 到 V，为什么离去的是甲醇？
+有机化学题里，反应物和产物之间往往只画了一根箭头。把题目发给装有 OCT 的 AI 助手，就可以接着问这一步是怎么发生的。
 
-![中间体 I 生成 V 和甲醇时，两对电子怎样移动。](docs/images/methanol-zh.png)
+下面两道题来自英国化学奥赛（UKChO）。反应式是题目给的，后面的追问和机理是我们补的。
 
-把反应式、题目截图，或自己画到一半的机理发给 AI，指出卡在哪一步就行。**Organic Chemistry Tutor** 的 [Skill](skills/oct/SKILL.md) 负责引导 AI 讲解，MCP 负责画结构、标弯箭头，核对电子去向。
+## 丁二烯和乙烯怎样成环？
 
-想自己推下去，可以只要一个提示。已经画完了，也可以只问「我这根箭头画反了吗？」原子编号交给 AI 处理。需要留作笔记时，可以要一张图、一份能在 ChemDraw 里编辑的结构，或一个离线打开的讲解页面。
+[UKChO 2022 第 3 题](https://edu.rsc.org/download?ac=518812#page=6)用下面的反应介绍狄尔斯–阿尔德反应。第 (d) 问要求照这个例子，画出另外两个反应的产物 W 和 X。
 
-## 再看两道国际化学奥赛题
+<p align="center"><img src="docs/images/diels-alder.png" width="430" alt="题给示例，1,3-丁二烯和乙烯生成环己烯"></p>
 
-![醇盐进攻末端碳，邻位手性中心的构型保持不变。](docs/images/epoxide-zh.png)
+> 反应前有三个双键，成环后只剩一个。为什么它偏偏出现在原来是单键的地方？
 
-![氯离子进攻一级碳，原来醇中的氧成为羰基氧。](docs/images/chloride-zh.png)
+丁二烯的两个末端都是 CH₂。成环时，它们各和乙烯的一个碳形成一根新的 C–C 单键。这时每个末端碳都连着两个氢和两个碳，已经是四价了。
 
-题目来自 [IChO 2022 第 9.3、9.4 问](https://www.icho2022.cn/_upload/article/files/d9/f2/1e995bec459daf15ce1ba02e731b/c8e467d7-7049-40c3-825c-86cd4cedb001.pdf#page=73) 和 [IChO 2021 第 7 题 B.1](https://www.icho2021.org/problems/theoretical/theoretical_problem.pdf#page=63)。[2022 年评分标准](https://www.icho2022.cn/_upload/article/files/d9/f2/1e995bec459daf15ce1ba02e731b/c8e467d7-7049-40c3-825c-86cd4cedb001.pdf#page=108) 给出了结构和中间体的先后顺序。图中的弯箭头是我们根据这些信息补画的机理。
+<p align="center"><img src="docs/images/diels-alder-arrows.png" width="370" alt="三根弯箭头表示同一步协同反应。丁二烯两端分别与乙烯成键，内侧两个碳之间形成双键。"></p>
 
-示例中的共同骨架和箭头位置经过手动调整，再通过本机 MCP 调用 ChemDraw 出图。开源版默认用 RDKit 预览。
+原来的三个双键各提供一对 π 电子。其中两对形成这两根新单键，另一对在丁二烯中间的两个碳之间形成 π 键，原来的单键就变成了双键。图里的三根弯箭头表示[同一步协同反应](https://openstax.org/books/organic-chemistry/pages/14-4-the-diels-alder-cycloaddition-reaction)。
 
-## 在 Codex 里使用
+## 烯醇 B 怎样变成碘代酮 C？
 
-装好 [uv](https://docs.astral.sh/uv/) 和 [Codex CLI](https://developers.openai.com/codex/cli/) 后，在 macOS 或 Linux 上运行以下命令。
+[UKChO 2025 第 6 题](https://edu.rsc.org/download?ac=539831#page=11)给出酮的碘代反应，要求写出碘浓度很高时生成 C 的速率方程。下面是题图中的第 3 步。
+
+<p align="center"><img src="docs/images/iodination.png" width="630" alt="题图第 3 步，烯醇 B 与碘反应生成 α-碘代酮 C 和 HI"></p>
+
+> 我以为双键两端会各加一个碘。为什么这里只有一个碘，羟基还变回了羰基？
+
+B 的羟基直接连在双键上。氧上的孤对电子可以与 C=C [共轭](https://openstax.org/books/organic-chemistry/pages/22-2-reactivity-of-enols-a-substitution-reactions)，使双键末端的 CH₂ 电子云密度较高。这个碳与 I₂ 中的一个碘原子成键，另一个碘原子带着 I–I 键的电子对离去，成为 I⁻。
+
+<p align="center"><img src="docs/images/iodination-arrows.png" width="702" alt="末端碳与碘成键，I–I 键断裂，氧上的孤对电子形成 C=O，得到质子化的酮和碘离子。"></p>
+
+同时，氧提供一对电子，形成 C=O 的 π 键。**这时氧上还连着氢**，所以氧带正电荷。氧失去这个质子后就得到中性的酮 C。题图把脱去的质子和 I⁻ 合写成了 HI。
+
+## 怎么用
+
+把题目截图、反应式或自己画的机理发给 AI 助手。可以让它完整解题，也可以只问一句。
+
+- “先别告诉我产物，提示一下第一根弯箭头从哪里出发。”
+- “我画到这里多了一个正电荷。哪一步出了问题？”
+- “这一步为什么要先加酸？把中间体画出来。”
+
+[Skill](skills/oct/SKILL.md) 告诉助手怎样回答不同的提问。[MCP 工具](skills/oct/references/drawing.md)负责画结构和弯箭头，检查所画的电子转移能否解释键级和电荷的变化。可以把讲解保存为可离线阅读的网页。
+
+### 在 Codex 中安装
+
+先安装 [uv](https://docs.astral.sh/uv/) 和 [Codex CLI](https://developers.openai.com/codex/cli/)。在 macOS 或 Linux 上运行以下命令。
 
 ```sh
 git clone https://github.com/Lim3277777/OCT.git
@@ -36,22 +60,19 @@ mkdir -p "$HOME/.agents/skills"
 ln -s "$PWD/skills/oct" "$HOME/.agents/skills/oct"
 ```
 
-保留安装目录，开一个新对话，附上反应式，试试 `$oct 这一步为什么会成环？把两根弯箭头画出来。`
+保留这个目录，打开新对话，附上题图并输入 `$oct 从 B 到 C，碘为什么接在这个碳上？`
 
-使用其他 AI 助手时，安装完整的 [Skill 目录](skills/oct)，把 `.venv/bin/oct-tutor` 的绝对路径注册为 stdio MCP 服务。Windows 下用 `.venv\Scripts\oct-tutor.exe`。具体用法见[工具示例](skills/oct/references/drawing.md)。
+其他支持 Skill 和 MCP 的助手可以加载[整个 Skill 目录](skills/oct)，再把 `.venv/bin/oct-tutor` 的绝对路径注册为 stdio 服务。Windows 下使用 `.venv\Scripts\oct-tutor.exe`。
 
-## 少画一根箭头，能检查出来吗？
+<details>
+<summary>图的来源与测试方法</summary>
 
-我们从 2022 年第 9 题中选了五步，固定反应物和产物，每次只改动一根箭头。
+上面的图根据英国皇家化学会的试卷用 ChemDraw 重新绘制。开源版默认使用 RDKit 预览，无需安装 ChemDraw。
 
-| 输入 | 核对结果 |
-| --- | ---: |
-| 原来的箭头 | 5/5 通过 |
-| 只交换两根箭头的输入顺序 | 5/5 通过 |
-| 漏画一根 | 10/10 检出 |
-| 一根箭头方向画反 | 10/10 检出 |
-| 成键电子对归给了错误的原子 | 5/5 检出 |
+[这两道题的测试](tests/test_ukcho.py)固定每一步的起点和终点，再逐根删去或反转弯箭头。两幅图共有 6 根弯箭头，12 种错误都能检出。这个检查能发现电子去向和给定结构之间的矛盾，不能单独证明反应实际经过哪条路径。
 
-这项测试核对的是电子去向能否解释给定的键和电荷变化。运行 `.venv/bin/python -m unittest discover -s tests` 可以复现[这组测试](tests/test_icho.py)。
+在仓库根目录运行 `.venv/bin/python -m unittest discover -s tests` 即可复现。
+
+</details>
 
 [MIT 许可证](LICENSE)

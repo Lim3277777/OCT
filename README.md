@@ -1,30 +1,54 @@
-<p align="center"><img src="skills/oct/assets/oct.png" width="138" alt="Organic Chemistry Tutor"></p>
+<p align="center"><img src="skills/oct/assets/oct.png" width="138" alt="OCT"></p>
 
-# Organic Chemistry Tutor
+<h1 align="center">Organic Chemistry Tutor</h1>
 
-**English** · [简体中文](README.zh-CN.md)
+<p align="center"><strong>English</strong> · <a href="README.zh-CN.md">简体中文</a></p>
 
-> I can follow the synthesis up to I. Why does methanol leave here?
+A reaction scheme can fit several steps into a single arrow. Give an AI assistant a problem or a photo of your work and ask how one structure turns into the next. Organic Chemistry Tutor (OCT) helps the assistant draw the missing steps and explain them.
 
-![Two arrows show how intermediate I gives V and methanol.](docs/images/methanol-en.png)
+These two UK Chemistry Olympiad problems give you the reaction. Here’s what you might ask next.
 
-Send your AI agent a reaction scheme, a photo of your work, or just the step that lost you. **Organic Chemistry Tutor** pairs a [Skill](skills/oct/SKILL.md) that guides the explanation with an MCP server that draws the structures and checks the electron flow.
+## How do butadiene and ethene form a ring?
 
-Ask for the full mechanism, a hint, or a check of one arrow. The agent takes care of atom labels. You can also ask for an editable ChemDraw drawing, a PNG, or a page you can read offline.
+[UKChO 2022, Question 3](https://edu.rsc.org/download?ac=518812#page=6) introduces the Diels–Alder reaction with this example. Part (d) asks you to predict the products W and X of two other reactions.
 
-## Two more questions from the IChO
+<p align="center"><img src="docs/images/diels-alder.png" width="430" alt="The example in the question. 1,3-Butadiene and ethene form cyclohexene."></p>
 
-![An alkoxide attacks the terminal carbon, leaving the neighboring stereocenter intact.](docs/images/epoxide-en.png)
+> I started with three double bonds. Why is there only one in the ring, and why is it where I used to have a single bond?
 
-![Chloride forms a new bond as the alcohol oxygen becomes a carbonyl oxygen.](docs/images/chloride-en.png)
+Each end of butadiene is a CH₂ group. When the ring closes, each of those carbons forms a bond to one carbon of ethene. That gives each end carbon four single bonds, two to hydrogen and two to carbon.
 
-The examples follow [IChO 2022, 9.3–9.4](https://www.icho2022.cn/_upload/article/files/d9/f2/1e995bec459daf15ce1ba02e731b/c8e467d7-7049-40c3-825c-86cd4cedb001.pdf#page=73) and [IChO 2021, 7 B.1](https://www.icho2021.org/problems/theoretical/theoretical_problem.pdf#page=63). The [2022 marking scheme](https://www.icho2022.cn/_upload/article/files/d9/f2/1e995bec459daf15ce1ba02e731b/c8e467d7-7049-40c3-825c-86cd4cedb001.pdf#page=108) gives the structures and their order. We added the curved arrows to explain the steps.
+<p align="center"><img src="docs/images/diels-alder-arrows.png" width="370" alt="Three simultaneous curved arrows show two bonds forming to ethene and a new π bond forming between the inner carbons of the diene."></p>
 
-We aligned the shared structures and adjusted the arrow positions by hand for these examples, then rendered them in ChemDraw through a local MCP connection. The included preview uses RDKit.
+The three original π bonds supplied six electrons. Four go into the two new single bonds. The other two form a π bond between the inner carbons of butadiene. That's why the double bond in the ring is new. All three arrows describe [one concerted step](https://openstax.org/books/organic-chemistry/pages/14-4-the-diels-alder-cycloaddition-reaction).
 
-## Install with Codex
+## How does enol B become ketone C?
 
-With [uv](https://docs.astral.sh/uv/) and the [Codex CLI](https://developers.openai.com/codex/cli/) installed, run the following on macOS or Linux.
+[UKChO 2025, Question 6](https://edu.rsc.org/download?ac=539831#page=11) asks for the rate law for the formation of C at high iodine concentrations. This is step 3 of the scheme in the paper.
+
+<p align="center"><img src="docs/images/iodination.png" width="630" alt="Step 3 in the question. Enol B reacts with iodine to form the α-iodoketone C and HI."></p>
+
+> I expected one iodine on each carbon of the double bond. Why does only one iodine stay, and how does the C=O come back?
+
+In B, the OH group is attached directly to the double bond. A lone pair on oxygen can [donate into the π system](https://openstax.org/books/organic-chemistry/pages/22-2-reactivity-of-enols-a-substitution-reactions), making the terminal CH₂ carbon especially electron rich. That carbon bonds to one iodine atom. The other takes both electrons from the I–I bond and leaves as I⁻.
+
+<p align="center"><img src="docs/images/iodination-arrows.png" width="702" alt="The terminal carbon bonds to iodine as the I–I bond breaks and an oxygen lone pair forms the carbonyl π bond. The products here are a protonated ketone and iodide."></p>
+
+As the C–I bond forms, a lone pair on oxygen forms the C=O π bond. **The hydrogen is still attached to oxygen**, so oxygen now carries a positive charge. Losing that proton gives neutral ketone C. The overall equation accounts for the proton and the departing iodide as HI.
+
+## Using OCT
+
+Attach a reaction scheme or a photo of your work. You can ask for a worked solution or point to one step.
+
+- “Just a hint. Where should my first arrow start?”
+- “I ended up with an extra positive charge. Which step went wrong?”
+- “Why do we add acid first? Show me the intermediate.”
+
+The [Skill](skills/oct/SKILL.md) guides the explanation. The [MCP tools](skills/oct/references/drawing.md) draw structures and check whether the arrows account for the changes in bonds and charges. You can also save the diagrams and explanation together as an offline web page.
+
+### Install in Codex
+
+Install [uv](https://docs.astral.sh/uv/) and the [Codex CLI](https://developers.openai.com/codex/cli/), then run these commands on macOS or Linux.
 
 ```sh
 git clone https://github.com/Lim3277777/OCT.git
@@ -36,22 +60,19 @@ mkdir -p "$HOME/.agents/skills"
 ln -s "$PWD/skills/oct" "$HOME/.agents/skills/oct"
 ```
 
-Keep the folder in place. Start a new session, attach a reaction and ask `$oct Why does the ring close here? Show me both arrows.`
+Keep the checkout in place. Start a new conversation, attach the problem and try `$oct In B → C, why does iodine bond to this carbon?`
 
-For another agent, install [the skill folder](skills/oct) and register the absolute path to `.venv/bin/oct-tutor` as a stdio MCP server. On Windows the executable is `.venv\Scripts\oct-tutor.exe`. See [tool examples](skills/oct/references/drawing.md).
+For another agent that supports skills and MCP, install the [skill directory](skills/oct) and register the absolute path to `.venv/bin/oct-tutor` as a stdio server. On Windows, use `.venv\Scripts\oct-tutor.exe`.
 
-## Can it spot a missing arrow?
+<details>
+<summary>About the figures and tests</summary>
 
-We took five steps from IChO 2022 problem 9, kept the reactants and products fixed, and changed one arrow at a time.
+The reaction schemes are redrawn from Royal Society of Chemistry papers. We added the student questions and proposed mechanisms. The figures above were laid out and rendered in ChemDraw. The open-source package uses RDKit for previews by default and runs without ChemDraw.
 
-| Input | Result |
-| --- | ---: |
-| Original arrows | 5/5 accepted |
-| Same arrows listed in reverse order | 5/5 accepted |
-| One arrow missing | 10/10 flagged |
-| One arrow pointing backwards | 10/10 flagged |
-| Bonding pair sent to the wrong atom | 5/5 flagged |
+[The example tests](tests/test_ukcho.py) hold the starting and ending structures fixed, then remove or reverse one curved arrow at a time. Across the six arrows in these two examples, the checker flags all 12 changes. This tests electron accounting. Establishing which pathway a reaction follows requires chemical evidence.
 
-This checks whether the arrows account for the proposed changes in bonds and charges. To repeat [the test](tests/test_icho.py), run `.venv/bin/python -m unittest discover -s tests`.
+Run `.venv/bin/python -m unittest discover -s tests` from the repository root to repeat the tests.
+
+</details>
 
 [MIT license](LICENSE)

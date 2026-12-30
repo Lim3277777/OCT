@@ -35,7 +35,18 @@ def _portable(d: Drawing) -> bytes:
     opt.padding = 0
     opt.fixedFontSize = 42
     opt.bondLineWidth = 3.2
-    opt.explicitMethyl = all(len(g) <= 2 for g in Chem.GetMolFrags(d.mol))
+    # An isolated ethene drawn as two parallel lines can be mistaken for
+    # an equals sign, particularly when the other reactant is much larger.
+    for group in Chem.GetMolFrags(d.mol):
+        if len(group) != 2:
+            continue
+        for i in group:
+            atom = d.mol.GetAtomWithIdx(i)
+            if atom.GetAtomicNum() != 6 or atom.GetFormalCharge() or atom.GetIsotope():
+                continue
+            h = atom.GetTotalNumHs()
+            if h:
+                opt.atomLabels[i] = "CH" + (f"<sub>{h}</sub>" if h > 1 else "")
     pen.SetScale(width, height, point(complex(x, v)), point(complex(u, y)))
     pen.DrawMolecule(d.mol)
     pen.SetColour((0, 0, 0))

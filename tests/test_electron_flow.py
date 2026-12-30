@@ -1,7 +1,7 @@
-"""Arrow checks on five proposed events from IChO 2022, problem 9.
+"""Five offline regression cases for charge, arrow direction and stereochemistry.
 
-See the README for the question and marking scheme. Atom labels and arrows
-are supplied here so that this test can run offline without an agent.
+The reference transformations are adapted from 2022 International Chemistry
+Olympiad problem 9. All atom maps and electron moves are local test inputs.
 """
 
 import unittest

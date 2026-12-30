@@ -12,11 +12,11 @@ Choose the smallest output that answers the question. Use a new absolute path in
 
 Keep download links and file formats out of the figure. If the student asks for an editable drawing, deliver a separate `.cdxml` with the appropriate drawing tool.
 
-## Make the explanation visible
+## Turn a follow-up into a page
 
-Use the student's question for `title`. Give the direct conclusion in `answer`, which appears first on the final panel. Use `left` and `right` to identify the structures. Include one or more short `notes` as needed. A single note can explain two simultaneous arrows. An earlier panel may use `reason` for a separate intermediate inference.
+Use the student's question for `title` and a direct answer for `answer`. The final diagram leads with that answer. When a question refers to a larger problem, `context` holds a short source label and `problem` can summarize the original task above the title. Leave both out of a standalone explanation. Preserve compound labels in `left` and `right`.
 
-Point to the feature that distinguishes the alternatives. If a student expects inversion, identify the carbon bearing the leaving group and trace the bonds at the stereocenter. Refer to a solid wedge only after confirming what it connects in both views. If the question is why a group leaves, show its protonation state and compare the species that would depart without that proton. Do not recite the arrows as a substitute for the explanation.
+A note should explain a consequence of what the reader sees, such as why an oxygen has acquired a charge. Group arrows for simultaneous changes in one note when that reads better. Reserve `reason` for a distinct conclusion about an earlier event. Do not repeat the title or the answer in the notes.
 
 ## Specify every electron pair
 
@@ -29,7 +29,7 @@ For example, pass the following to `explain_mechanism` after choosing an unused 
 ```json
 {
   "title": "Why does bromine leave as bromide?",
-  "answer": "Bromine keeps both electrons from the C–Br bond, so it leaves with a charge of −1.",
+  "answer": "Bromine takes both electrons from the C–Br bond and leaves as Br⁻.",
   "language": "en",
   "output": "/tmp/oct-bromide.html",
   "events": [
@@ -39,11 +39,13 @@ For example, pass the following to `explain_mechanism` after choosing an unused 
       "before": "[OH-:1].[CH3:2][Br:3]",
       "after": "[OH:1][CH3:2].[Br-:3]",
       "moves": ["1>1-2", "2-3>3"],
-      "notes": ["The two arrows show one concerted substitution. The methyl carbon never forms a five-bonded intermediate."]
+      "notes": ["As hydroxide forms the new C–O bond, the C–Br bond breaks. Carbon never has five full bonds."]
     }
   ]
 }
 ```
+
+If a problem leaves the proton acceptor unspecified, describe the net proton loss. Name a particular base only with evidence or as a labeled illustration. A wavy O–H bond in an editable protonated carbonyl drawing leaves the double-bond geometry unspecified.
 
 ## Check the result
 

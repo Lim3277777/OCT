@@ -1,10 +1,10 @@
 interface:
   display_name: "Organic Chemistry Tutor"
-  short_description: "Trace electron flow and explain how a reaction works"
+  short_description: "Explain how a reaction works or check a curved arrow"
   icon_small: "./assets/oct.png"
   icon_large: "./assets/oct.png"
   brand_color: "#111111"
-  default_prompt: "Use $oct to draw this reaction and explain where each pair of electrons goes."
+  default_prompt: "Use $oct to explain how the reactant becomes this product. Draw the step that accounts for the change."
 
 policy:
   allow_implicit_invocation: true

@@ -9,7 +9,11 @@ from .render import deliver
 
 server = MCPServer(
     "Organic Chemistry Tutor",
-    instructions="Use only the requested tools. Explain in the learner's language. Keep hints free of spoilers. A balanced proposal is not a proof of its mechanism.",
+    instructions=(
+        "Address the student's own question in their language. Keep the printed task separate "
+        "from any follow-up. For a hint, stop before the answer. For a mechanism, explain why "
+        "the indicated bonds change. A balanced proposal alone cannot establish a pathway."
+    ),
 )
 server.tool()(inspect_structure)
 server.tool()(check_step)
