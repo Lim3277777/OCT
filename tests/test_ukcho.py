@@ -1,4 +1,4 @@
-"""The two chemical events illustrated in the README. No network or editor required."""
+"""Electron transfers illustrated in the README. No network or editor required."""
 
 import os
 import unittest
@@ -14,12 +14,14 @@ from oct_tutor.chemistry import check_step, verify
 from oct_tutor.explain import Event, explain_mechanism
 from oct_tutor.layout import layout
 
+# The exam provides a choice of reagents. The isotope is a tracer for the reader.
+# One orientation of the imidate C=N is used for drawing, without assigning selectivity.
+START = "[C:1]1(=[O:2])[CH2:3][CH2:4][CH2:5][CH2:6]1.[13C-:7]#[N+:8][CH2:9][CH2:10][CH3:11].[H:16][O:12][C:13](=[O:14])[CH3:15]"
+ION_PAIR = "[C:1]1([O:2][H:16])([CH2:3][CH2:4][CH2:5][CH2:6]1)[13C:7]#[N+:8][CH2:9][CH2:10][CH3:11].[O-:12][C:13](=[O:14])[CH3:15]"
+IMIDATE = "[C:1]1([O:2][H:16])([CH2:3][CH2:4][CH2:5][CH2:6]1)/[13C:7](=[N:8]/[CH2:9][CH2:10][CH3:11])[O:12][C:13](=[O:14])[CH3:15]"
 EXAMPLES = {
-    "2022 Q3": (
-        "[CH2:1]=[CH:2][CH:3]=[CH2:4].[CH2:5]=[CH2:6]",
-        "[CH2:1]1[CH:2]=[CH:3][CH2:4][CH2:5][CH2:6]1",
-        ["1-2>2-3", "3-4>4-5", "5-6>1-6"],
-    ),
+    "2026 Q2 addition": (START, ION_PAIR, ["7>1-7", "1-2>2-16", "12-16>12"]),
+    "2026 Q2 capture": (ION_PAIR, IMIDATE, ["12>7-12", "7-8>8"]),
     "2025 Q6": (
         "[CH2:1]=[C:2]([OH:3])[CH:4]([CH3:5])[CH3:6].[I:7][I:8]",
         "[CH2:1]([I:7])[C:2](=[OH+:3])[CH:4]([CH3:5])[CH3:6].[I-:8]",
@@ -30,7 +32,9 @@ EXAMPLES = {
 
 class FollowUp(unittest.TestCase):
     def test_diene_ends_face_the_alkene_even_with_reordered_arrows(self):
-        before, after, moves = EXAMPLES["2022 Q3"]
+        before = "[CH2:1]=[CH:2][CH:3]=[CH2:4].[CH2:5]=[CH2:6]"
+        after = "[CH2:1]1[CH:2]=[CH:3][CH2:4][CH2:5][CH2:6]1"
+        moves = ["1-2>2-3", "3-4>4-5", "5-6>1-6"]
         for substituent in ("[CH:2]", "[C:2]([CH3:7])"):
             step = verify(
                 before.replace("[CH:2]", substituent),
@@ -72,14 +76,24 @@ class FollowUp(unittest.TestCase):
     def test_keep_an_assignment_separate_from_a_student_question(self):
         cases = [
             (
-                "2022 Q3",
+                "2026 Q2 addition",
                 "en",
-                "Draw W and X.",
-                "Which carbons form the double bond?",
-                "The two inner carbons of the diene.",
-                "Butadiene + ethene",
-                "Cyclohexene",
-                "The two ends of the diene each form a bond to ethene.",
+                "Count the possible Passerini products.",
+                "Which two carbons form the new bond?",
+                "The isocyanide carbon bonds to the carbonyl carbon of cyclopentanone.",
+                "Three reactants",
+                "Nitrilium and acetate",
+                "The ring carbon gains a bond to the labeled carbon as the C=O becomes C–OH.",
+            ),
+            (
+                "2026 Q2 capture",
+                "en",
+                "Count the possible Passerini products.",
+                "How does the labeled carbon get its oxygen?",
+                "An oxygen of acetate attacks the nitrilium carbon.",
+                "Nitrilium and acetate",
+                "Imidate",
+                "One pair from the triple bond moves to nitrogen, neutralizing its charge.",
             ),
             (
                 "2025 Q6",
@@ -105,12 +119,12 @@ class FollowUp(unittest.TestCase):
                         right=right,
                         notes=[note],
                     )
-                    path = Path(root) / f"{lang}.html"
+                    path = Path(root) / f"{ref}-{lang}.html"
                     supplied = problem + " <img> &"
                     info = explain_mechanism(
                         title, answer, [event], str(path), lang, ref, problem=supplied
                     )
-                    self.assertEqual(info["electron_pairs"], 3)
+                    self.assertEqual(info["electron_pairs"], len(moves))
                     page = html.fromstring(path.read_text(encoding="utf-8"))
                     heading = page.find(".//h1")
                     self.assertEqual(heading.text, title)

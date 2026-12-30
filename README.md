@@ -6,21 +6,28 @@
 
 A reaction scheme can fit several steps into a single arrow. Give an AI assistant a problem or a photo of your work and ask how one structure turns into the next. Organic Chemistry Tutor (OCT) helps the assistant draw the missing steps and explain them.
 
-These two UK Chemistry Olympiad problems give you the reaction. Here’s what you might ask next.
+Both UK Chemistry Olympiad problems below give you a reaction scheme. Here’s what you might ask next.
 
-## How do butadiene and ethene form a ring?
+## Where does the amide carbonyl come from?
 
-[UKChO 2022, Question 3](https://edu.rsc.org/download?ac=518812#page=6) introduces the Diels–Alder reaction with this example. Part (d) asks you to predict the products W and X of two other reactions.
+[UKChO 2026, Question 2(h)](https://edu.rsc.org/download?ac=546364#page=4) gives the general Passerini reaction and asks how many products a set of reagents could make. We picked one combination from the list and labeled the terminal carbon of propyl isocyanide with ¹³C to track it.
 
-<p align="center"><img src="docs/images/diels-alder.png" width="430" alt="The example in the question. 1,3-Butadiene and ethene form cyclohexene."></p>
+<p align="center"><img src="docs/images/passerini.png" width="796" alt="Propyl isocyanide, cyclopentanone and acetic acid form a product with an ester and an amide. The isotope label was added for this explanation."></p>
 
-> I started with three double bonds. Why is there only one in the ring, and why is it where I used to have a single bond?
+> I thought the amide C=O came from cyclopentanone. How does a carbon bonded only to nitrogen end up in a carbonyl? Where does the oxygen come from?
 
-Each end of butadiene is a CH₂ group. When the ring closes, each of those carbons forms a bond to one carbon of ethene. That gives each end carbon four single bonds, two to hydrogen and two to carbon.
+The original carbonyl carbon of cyclopentanone is still in the five-membered ring. The amide carbonyl lies outside it. Its carbon comes from **the isocyanide** and its oxygen comes from **acetic acid**.
 
-<p align="center"><img src="docs/images/diels-alder-arrows.png" width="370" alt="Three simultaneous curved arrows show two bonds forming to ethene and a new π bond forming between the inner carbons of the diene."></p>
+<p align="center"><img src="docs/images/passerini-addition.png" width="818" alt="The labeled isocyanide carbon attacks the ketone. Acetate then attacks that same carbon as one pair from the triple bond moves to nitrogen."></p>
 
-The three original π bonds supplied six electrons. Four go into the two new single bonds. The other two form a π bond between the inner carbons of butadiene. That's why the double bond in the ring is new. All three arrows describe [one concerted step](https://openstax.org/books/organic-chemistry/pages/14-4-the-diels-alder-cycloaddition-reaction).
+1. The labeled carbon uses its lone pair to form a C–C bond to the carbonyl carbon of cyclopentanone. The ketone oxygen takes a proton from acetic acid, giving the OH group on the ring.
+2. The same carbon now belongs to a nitrilium ion. Drawing the ¹³C≡N⁺ group in its alternative resonance form, ¹³C⁺=N, shows why an oxygen of acetate attacks this carbon. As the C–O bond forms, one π electron pair from the C≡N bond moves onto nitrogen.
+
+<p align="center"><img src="docs/images/passerini-rearrangement.png" width="760" alt="The acetyl group transfers to the OH on the ring. The oxygen attached to the labeled carbon stays there and forms the amide carbonyl."></p>
+
+The group that moves next is **acetyl** (CH₃CO–). It transfers from the oxygen attached to ¹³C to the OH on the ring. The first oxygen stays on ¹³C and forms the carbonyl double bond as nitrogen gains a proton. This accounts for both the ester and the amide in the product.
+
+This illustration follows a [proposed nitrilium pathway](https://pubmed.ncbi.nlm.nih.gov/25974627/). It omits acid molecules that assist proton transfer. The last figure shows the structures before and after the [rearrangement](https://pmc.ncbi.nlm.nih.gov/articles/PMC10107905/).
 
 ## How does enol B become ketone C?
 
@@ -67,9 +74,9 @@ For another agent that supports skills and MCP, install the [skill directory](sk
 <details>
 <summary>About the figures and tests</summary>
 
-The reaction schemes are redrawn from Royal Society of Chemistry papers. We added the student questions and proposed mechanisms. The figures above were laid out and rendered in ChemDraw. The open-source package uses RDKit for previews by default and runs without ChemDraw.
+The examples are based on Royal Society of Chemistry papers. We added the student questions and proposed mechanisms. The figures above were laid out and rendered in ChemDraw. The open-source package uses RDKit for previews by default and runs without ChemDraw.
 
-[The example tests](tests/test_ukcho.py) hold the starting and ending structures fixed, then remove or reverse one curved arrow at a time. Across the six arrows in these two examples, the checker flags all 12 changes. This tests electron accounting. Establishing which pathway a reaction follows requires chemical evidence.
+[The example tests](tests/test_ukcho.py) hold the starting and ending structures fixed, then remove or reverse one curved arrow at a time. Across the eight arrows in these two examples, the checker flags all 16 changes. This tests electron accounting. Establishing which pathway a reaction follows requires chemical evidence.
 
 Run `.venv/bin/python -m unittest discover -s tests` from the repository root to repeat the tests.
 
