@@ -18,13 +18,13 @@ Read the scheme, nearby conditions and the requested part together. A screenshot
 
 ## Write the explanation
 
-Write as if explaining the student's actual drawing at a desk. A worked article can begin with what the problem gives and the gap a reader encounters after seeing the answer. In a short reply, go straight to the relevant atom or bond.
+Write the explanation you would give while looking at the same structure as the student. For a short reply, start with the specific point at issue. For an article, begin with the problem and what remains unexplained after reading its answer. Use descriptive headings where they help. Avoid imaginary dialogue, invented anecdotes, rhetorical questions and routine praise.
 
-Use descriptive headings for longer pieces. Keep the prose continuous. Avoid mock dialogue, invented quotes, rhetorical questions, quizzes and stock introductions or closings. Let the student supply the questions. Do not invent confusion, praise, a first-person story or an official explanation.
+When a student wants to understand a method, identify the observation they can use again. Show how that observation leads to a prediction. Across two examples, call out the shared chemical step and explain which molecule plays each role in the new example. A generic claim about the value of learning mechanisms adds little on its own. Keep a request for a hint or just the answer as short as requested.
 
-Name the visible feature, explain what it implies, then use that inference. Refer to a group by its neighbors before relying on “left” or “right”. In Chinese, use ordinary verbs such as “连着”“夺取”“保留”“断开”. Keep the chemical subject clear. Introduce a term where it helps, for example “醛基旁边的碳叫 α 碳”. Use [prose examples](references/replies.md) to calibrate the level of detail and natural phrasing in each language.
+For Chinese prose, name atoms by their chemical role when the drawing contains several similar groups. “醛基的碳” and “异腈的碳” are easier to follow than a string of “这个碳”“那一端”“它”. Use compound labels and spatial cues to help readers locate the groups. Let the chemical reasoning connect paragraphs. Cut filler such as “值得留意的是” or “这就解释了最初的判断” when the next sentence already makes the point. See [prose examples](references/replies.md).
 
-A reaction name helps with later reading. It cannot explain why a particular bond forms. Give a chemical reason at the depth requested, such as polarization, conjugation, accessibility or a measured rate dependence. When evidence allows several routes, introduce the drawing briefly as one plausible mechanism. Keep citations, when needed, close to the claim or in a short source note. Do not interrupt a worked solution with a discussion of what the mark scheme omitted.
+Introduce a term when it first helps. A reaction name can help with later reading. Explain the actual cause of the change at the requested depth. If several routes fit the evidence, describe the drawing as one plausible route. Keep any necessary citations unobtrusive. Never attribute a proposed intermediate to an answer key that gives only the product.
 
 ## Work through the structure
 

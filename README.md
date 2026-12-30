@@ -4,11 +4,11 @@
 
 <p align="center"><strong>English</strong> · <a href="README.zh-CN.md">简体中文</a></p>
 
-You can earn every mark on an organic synthesis problem by matching a product to the general reaction at the top of the page. Close the paper and try drawing the steps in between. It's often much harder to get past the first arrow.
+In one problem from the 2026 UK Chemistry Olympiad, you can identify all three starting materials by matching the groups in product E to a general scheme. The mark scheme shows the three structures. It leaves out how those molecules come together.
 
-One problem from the 2026 UK Chemistry Olympiad asks you to work backward from compound E to three starting materials. The mark scheme shows three structures. There isn't a single intermediate on the page.
+It's worth working through those steps because the same chemistry turns up in unfamiliar reactions. The two problems below look quite different. One asks for starting materials and the other asks for a product. In both, an electron-rich carbon attacks the carbonyl carbon of an aldehyde. Once you recognize that step, you can predict where the two molecules join.
 
-Understanding those steps pays off the next time the starting materials change or the product is drawn the other way around. Send the problem to an AI assistant with OCT installed. It can draw the mechanism using the structures in front of you and explain how each bond changes. You can start with a screenshot even if you don't know the name of the reaction.
+Send a screenshot to an AI assistant with OCT installed. It can draw the mechanism with the molecules from your problem and explain the steps the answer key leaves out. You can start with the picture even if you don't know the reaction's name.
 
 ## Working backward from compound E
 
@@ -66,7 +66,7 @@ Number the aldehyde carbon C1. Its neighbor, C2, is the α carbon. Hydroxide rem
 
 <p align="center"><img src="docs/images/aldol-enolate.png" width="583" alt="Hydroxide removes an alpha proton from butanal to give the enolate and water."></p>
 
-A second molecule of butanal still has its carbonyl group. C2 of the upper enolate attacks the aldehyde carbon of the lower molecule. The new bond is the vertical line in the middle of the structure on the right.
+In the first problem, the isocyanide supplied the attacking carbon. Here the enolate plays that role. Although the drawing places the negative charge on oxygen, a lone pair on oxygen can re-form the carbonyl as the C=C π electrons form a new bond from C2 to the aldehyde carbon of a second butanal molecule. The new bond is the vertical line in the middle of the structure on the right.
 
 <p align="center"><img src="docs/images/aldol-addition.png" width="667" alt="C2 of the first molecule forms a bond to the aldehyde carbon of the second. The second carbonyl oxygen gains a negative charge."></p>
 
