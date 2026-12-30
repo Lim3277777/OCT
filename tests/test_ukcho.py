@@ -2,7 +2,7 @@
 
 import os
 import unittest
-from itertools import permutations
+from itertools import combinations, pairwise, permutations
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
@@ -12,19 +12,69 @@ from lxml import html
 from oct_tutor.cdxml import write
 from oct_tutor.chemistry import check_step, verify
 from oct_tutor.explain import Event, explain_mechanism
-from oct_tutor.layout import layout
+from oct_tutor.layout import _distance, layout
 
-# Use methyl for the unchanged R′ in the teaching diagram so every atom is explicit.
-# The C=N orientation illustrates one drawing of the imidate.
-START = "[CH:1](=[O:2])[CH3:3].[C-:7]#[N+:8][CH:9]1[CH2:10][CH2:11]1.[H:16][O:12][C:13](=[O:14])[CH3:15]"
-ION_PAIR = "[CH:1]([O:2][H:16])([CH3:3])[C:7]#[N+:8][CH:9]1[CH2:10][CH2:11]1.[O-:12][C:13](=[O:14])[CH3:15]"
-IMIDATE = "[CH:1]([O:2][H:16])([CH3:3])/[C:7](=[N:8]/[CH:9]1[CH2:10][CH2:11]1)[O:12][C:13](=[O:14])[CH3:15]"
+# In the tests, methyl occupies only the undefined R on the fused-ring nitrogen.
+# No part of the carbon skeleton shown in the exam is contracted.
+SIDE = (
+    "[CH:30]([CH2:31][CH2:32][CH3:33])[NH:34][C:35](=[O:36])"
+    "[CH:37]1[N:38]([CH3:39])[CH2:40][CH:41]2[CH2:42][CH2:43][CH2:44][CH:45]21"
+)
+RING = "[CH:9]1[CH2:10][CH2:11]1"
+ACID = "[H:24][O:20][C:21](=[O:22])[CH3:23]"
+ACID_SWAP = "[H:16][O:22][C:21](=[O:20])[CH3:23]"
+START = f"[CH:1](=[O:2]){SIDE}.[C-:7]#[N+:8]{RING}.[H:16][O:12][C:13](=[O:14])[CH3:15]"
+ION_PAIR = f"[CH:1]([O:2][H:16])({SIDE})[C:7]#[N+:8]{RING}.[O-:12][C:13](=[O:14])[CH3:15]"
+IMIDATE = f"[CH:1]([O:2][H:16])({SIDE})/[C:7](=[N:8]/{RING})[O:12][C:13](=[O:14])[CH3:15]"
+CYCLIC = f"[CH:1]3({SIDE})/[C:7](=[N:8]/{RING})[O:12][C:13]([O:14][H:24])([CH3:15])[O:2]3"
+PRODUCT = f"[CH:1]([O:2][C:13](=[O:14])[CH3:15])({SIDE})[C:7](=[O:12])[N:8]([H:16]){RING}"
+
+BUTANAL = "[CH3:1][CH2:8][CH:2]([H:11])[CH:3]=[O:4]"
+ENOLATE = "[CH3:1][CH2:8]/[CH:2]=[CH:3]/[O-:4]"
+SECOND = "[CH:5](=[O:6])[CH2:7][CH2:9][CH3:10]"
+ALK = "[CH3:1][CH2:8][CH:2]([CH:3]=[O:4])[CH:5]([O-:6])[CH2:7][CH2:9][CH3:10]"
+ALDOL = ALK.replace("[O-:6]", "[O:6][H:11]")
+ALPHA_H = ALDOL.replace("[CH:2]", "[C:2]([H:13])")
+BASE = "[OH-:12]"
+WATER = "[OH:12][H:11]"
+E1CB = "[CH3:1][CH2:8]/[C:2](=[CH:3]/[O-:4])[CH:5]([O:6][H:11])[CH2:7][CH2:9][CH3:10]"
+ENAL = "[CH3:1][CH2:8][C:2]([CH:3]=[O:4])=[CH:5][CH2:7][CH2:9][CH3:10].[O-:6][H:11]"
 EXAMPLES = {
     "2026 Q2(g) addition": (START, ION_PAIR, ["7>1-7", "1-2>2-16", "12-16>12"]),
     "2026 Q2(g) capture": (ION_PAIR, IMIDATE, ["12>7-12", "7-8>8"]),
+    "2026 Q2(g) cyclization": (
+        IMIDATE + "." + ACID,
+        CYCLIC + "." + ACID_SWAP,
+        ["2-16>2-13", "13-14>14-24", "20-24>20-21", "21-22>22-16"],
+    ),
+    "2026 Q2(g) ring opening": (
+        CYCLIC + "." + ACID_SWAP,
+        PRODUCT + "." + ACID,
+        ["14-24>13-14", "12-13>7-12", "7-8>8-16", "16-22>21-22", "20-21>20-24"],
+    ),
+    "2020 Q3(e) enolization": (
+        BUTANAL + "." + BASE,
+        ENOLATE + "." + WATER,
+        ["12>11-12", "2-11>2-3", "3-4>4"],
+    ),
     "2020 Q3(e)": (
-        "[CH3:1][CH2:8]/[CH:2]=[CH:3]/[O-:4].[CH:5](=[O:6])[CH2:7][CH2:9][CH3:10]",
-        "[CH3:1][CH2:8][CH:2]([CH:3]=[O:4])[CH:5]([O-:6])[CH2:7][CH2:9][CH3:10]",
+        ENOLATE + "." + SECOND,
+        ALK,
+        ["4>3-4", "2-3>2-5", "5-6>6"],
+    ),
+    "2020 Q3(e) protonation": (
+        ALK + "." + WATER,
+        ALDOL + "." + BASE,
+        ["6>6-11", "11-12>12"],
+    ),
+    "2020 Q3(e) deprotonation": (
+        ALPHA_H + "." + BASE,
+        E1CB + ".[OH:12][H:13]",
+        ["12>12-13", "2-13>2-3", "3-4>4"],
+    ),
+    "2020 Q3(e) elimination": (
+        E1CB,
+        ENAL,
         ["4>3-4", "2-3>2-5", "5-6>6"],
     ),
 }
@@ -62,6 +112,46 @@ class FollowUp(unittest.TestCase):
         self.assertIn('Display="Wavy"', write(layout(step.before, step.arrows)))
         self.assertNotIn('Display="Wavy"', write(layout(step.after)))
 
+    def test_all_steps_can_be_drawn_and_read_back(self):
+        for name, (before, after, moves) in EXAMPLES.items():
+            with self.subTest(name=name):
+                step = verify(before, after, moves)
+                panel = layout(step.before, step.arrows)
+                self.assertEqual(len(panel.curves), len(moves))
+                paths = [[c.at(i / 100) for i in range(101)] for c in panel.curves]
+                for path in paths:
+                    for bond in panel.mol.GetBonds():
+                        a = panel.xy[bond.GetBeginAtomIdx()]
+                        b = panel.xy[bond.GetEndAtomIdx()]
+                        self.assertGreater(min(_distance(z, a, b) for z in path), 1.0)
+                for first, second in combinations(paths, 2):
+                    self.assertGreater(min(abs(a - b) for a in first for b in second), 3.5)
+                write(panel)
+                write(layout(step.after))
+
+    def test_an_unspecified_alkene_stays_unspecified(self):
+        step = verify(*EXAMPLES["2020 Q3(e) elimination"])
+        self.assertIn('Display="Wavy"', write(layout(step.after)))
+        self.assertNotIn('Display="Wavy"', write(layout(step.before)))
+
+    def test_every_intermediate_carries_forward(self):
+        for start, end in [(0, 4), (4, 9)]:
+            series = list(EXAMPLES.values())[start:end]
+            for before, after in pairwise(series):
+                # Reagents may join and leave. The largest fragment must persist.
+                # Normalize the alpha hydrogen made explicit before elimination.
+                self.assertEqual(self._main_fragment(before[1]), self._main_fragment(after[0]))
+
+    @staticmethod
+    def _main_fragment(state):
+        from rdkit import Chem
+
+        from oct_tutor.chemistry import parse
+
+        mol = parse(state, mapped=True)
+        main = max(Chem.GetMolFrags(mol, asMols=True), key=lambda m: m.GetNumHeavyAtoms())
+        return Chem.MolToSmiles(Chem.RemoveHs(main))
+
     def test_each_arrow_accounts_for_a_change(self):
         for ref, (before, after, moves) in EXAMPLES.items():
             with self.subTest(ref=ref):
@@ -73,13 +163,13 @@ class FollowUp(unittest.TestCase):
                         wrong = moves[:i] + replacement + moves[i + 1 :]
                         self.assertFalse(check_step(before, after, wrong)["balanced"])
 
-    def test_keep_an_assignment_separate_from_a_student_question(self):
+    def test_assignment_and_explanation_have_distinct_roles(self):
         cases = [
             (
                 "2026 Q2(g) addition",
                 "en",
                 "Draw the three starting materials for E.",
-                "Which two carbons form the new bond?",
+                "The new carbon–carbon bond in E",
                 "The isocyanide carbon bonds to the aldehyde carbon.",
                 "Three reactants",
                 "Nitrilium and acetate",
@@ -89,7 +179,7 @@ class FollowUp(unittest.TestCase):
                 "2026 Q2(g) capture",
                 "en",
                 "Draw the three starting materials for E.",
-                "Where does the amide oxygen come from?",
+                "The origin of the amide oxygen",
                 "An oxygen of acetate bonds to the nitrilium carbon.",
                 "Nitrilium and acetate",
                 "Imidate",
@@ -99,7 +189,7 @@ class FollowUp(unittest.TestCase):
                 "2020 Q3(e)",
                 "zh",
                 "推断 E 和 F 的结构。",
-                "两分子丁醛中，哪两个碳连起来？",
+                "丁醛缩合时碳链的连接位置",
                 "第一分子的 α 碳和第二分子的羰基碳成键。",
                 "烯醇负离子和丁醛",
                 "醇盐",
@@ -130,5 +220,5 @@ class FollowUp(unittest.TestCase):
                     self.assertEqual(heading.text, title)
                     self.assertEqual(heading.getprevious().text, supplied)
                     self.assertFalse(page.xpath("//p//img"))
-                    self.assertEqual(page.xpath("//li/text()"), [answer, note])
+                    self.assertEqual(page.xpath("//section/p/text()"), [note, answer])
                     self.assertEqual(len(page.xpath("//figure//img")), 2)

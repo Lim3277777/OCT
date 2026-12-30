@@ -12,9 +12,9 @@ Choose the smallest output that answers the question. Use a new absolute path in
 
 Keep download links and file formats out of the figure. If the student asks for an editable drawing, deliver a separate `.cdxml` with the appropriate drawing tool.
 
-## Turn a follow-up into a page
+## Write a worked explanation
 
-Use the student's question for `title` and a direct answer for `answer`. The final diagram leads with that answer. When a question refers to a larger problem, `context` holds a short source label and `problem` can summarize the original task above the title. Leave both out of a standalone explanation. Preserve compound labels in `left` and `right`.
+Use a descriptive title that names the transformation. In notes, write one or two short paragraphs explaining the figure. The answer closes the final section with the conclusion the reader can apply. Leave out simulated student speech. When a question refers to a larger problem, `context` holds a short source label and `problem` can summarize the original task above the title. Leave both out of a standalone explanation. Preserve compound labels in `left` and `right`.
 
 A note should explain a consequence of what the reader sees, such as why an oxygen has acquired a charge. Group arrows for simultaneous changes in one note when that reads better. Reserve `reason` for a distinct conclusion about an earlier event. Do not repeat the title or the answer in the notes.
 
@@ -28,7 +28,7 @@ For example, pass the following to `explain_mechanism` after choosing an unused 
 
 ```json
 {
-  "title": "Why does bromine leave as bromide?",
+  "title": "Bromide departure during substitution",
   "answer": "Bromine takes both electrons from the C–Br bond and leaves as Br⁻.",
   "language": "en",
   "output": "/tmp/oct-bromide.html",

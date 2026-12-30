@@ -4,77 +4,89 @@
 
 <p align="center"><a href="README.md">English</a> · <strong>简体中文</strong></p>
 
-刷题时，最难查的往往是题目里一根没写反应名的箭头。你看得出哪边是原料、哪边是产物，却不知道该搜什么。
+做 UKChO 的有机推断题，有时只要把几个取代基一一对应，就能写出正确答案。可要把反应机理从头画到尾，光靠通式就不够了。
 
-把题目截图发给装有 OCT 的 AI 助手，直接问「这两个碳怎么连上的？能把机理画出来吗？」下面两道英国化学奥赛（UKChO）真题，一道要从产物反推原料，另一道要从原料推产物。两题的关键都是找出新形成的那根碳碳键。
+拿 2026 年的一道题来说。题目给出产物 E，让我们倒推三种原料。参考答案给出了三种原料的结构，却没画出它们怎样一步步变成 E。
 
-## E 里有两个酰胺，该从哪边拆？
+复习时，花点时间弄懂这几步很值得。下次换个底物，或是把产物换个方向画，仍然能认出反应发生在哪里。\n\n把题图发给装有 OCT 的 AI 助手，就可以直接用题中的分子讲解机理，逐步画出哪些键断开、哪些键形成。遇到不熟悉的反应，也用不着先查出它的名字。
 
-[2026 年第 2(g) 问](https://edu.rsc.org/download?ac=546364#page=4)给出了 Passerini 反应的通式，要求从产物 E 反推三种原料。把通式和 E 放在一起看，有个很容易看错的地方。
+## 从产物 E 反推三种原料
 
-<p align="center"><img src="docs/images/ukcho-2026-2g.png" width="780" alt="英国皇家化学会 UKChO 2026 原题节选。羧酸、异腈和羰基化合物反应，要求从 E 反推这三种原料。"></p>
+[UKChO 2026 第 2(g) 问](https://edu.rsc.org/download?ac=546364#page=4)考的是 Passerini 反应。把羧酸、异腈和醛或酮放在一起反应，得到的产物同时含有酯基和酰胺基。
 
-> 通式里的酰胺在右边，E 的右边也有个酰胺。为什么答案把右边这一整块都保留了？能画一下机理吗？
+<p align="center"><img src="docs/images/ukcho-2026-2g.png" width="780" alt="英国皇家化学会 UKChO 2026 原题节选，含 Passerini 反应通式及产物 E。"></p>
 
-先找 E 里向下连着乙酰氧基（–OCOCH₃）的那个 CH。**跟它直接相连的酰胺羰基在左边。** 右边那个羰基和它之间还隔着一个碳和一个氮。
+通式里，酰胺画在右边。E 的右边恰好也有一个酰胺，很容易把它们当成同一部分。其实 E 中新生成的酰胺在**左边**。
 
-为什么要找这两个挨着的碳？把这个 CH 右边整段暂时记作 R′，包括右侧酰胺和双环。这样就能看清三个原料是怎么接起来的。
+判断的依据就在 E 下方的乙酰氧基（–OCOCH₃）。沿着它往上，找到与氧相连的那个 CH。这个 CH 和左侧酰胺的羰基碳直接相连，右侧的酰胺则隔得更远。通式里也能找到这两个相邻的碳，只是左右颠倒了。
 
-<p align="center"><img src="docs/images/passerini-addition.png" width="750" alt="左图中环丙基异腈的末端碳进攻醛的羰基碳。右图中乙酸根进攻腈鎓离子的碳，碳氮三键的一对电子移到氮上。"></p>
+沿这两个碳之间的键拆开 E，再断开酯基中乙酰基和氧之间的键。氧留在 CH 上，恢复 C=O 后就得到醛。左侧酰胺里的氮和羰基碳来自同一个异腈，三元环一直连在氮上。剩下的乙酰基来自乙酸。
 
-1. 异腈末端的碳用孤对电子进攻醛的羰基碳。**这一步把两个碳连在了一起。** 醛的氧从乙酸得到一个质子，变成羟基。
-2. 异腈的碳现在连着带正电的氮。乙酸根的氧进攻这个碳，碳氮三键中的一对 π 电子移到氮上。
+<p align="center"><img src="docs/images/passerini-reactants.png" width="775" alt="从左到右为环丙基异腈、保留右侧酰胺与双环的醛、乙酸。"></p>
 
-<p align="center"><img src="docs/images/passerini-rearrangement.png" width="650" alt="重排前后，乙酰基从上方的氧转移到下方的羟基氧。上方的氧成为酰胺羰基氧。"></p>
+到这里，[这道题的三种原料](https://edu.rsc.org/download?ac=546365#page=4)就找齐了。接着把反应正着画一遍。值得留意的是，原料里明明有一个醛基，产物中新生成的酰胺羰基却连碳带氧都另有来源。
 
-再看上图左边的乙酰基（CH₃CO–）。它从上面的氧转移到下面的羟基氧。上面的氧留在原来的碳上，形成 C=O，氮得到一个质子。这样，**异腈的碳变成酰胺羰基碳，醛的碳变成带乙酰氧基的 CH**。两者之间的键一直保留着。
+### 异腈和醛先形成一根碳碳键
 
-> 那我在 E 上具体该断哪两根键？
+异腈的末端碳有一对孤对电子。醛的羰基氧吸引成键电子，使羰基碳带部分正电。异腈的碳进攻这个羰基碳，两个原本分属不同分子的碳就连在了一起。同时，醛的氧从乙酸得到一个质子，形成羟基。
 
-先断刚才形成的 C–C 键，再断下方的 O–C(=O)CH₃ 键，把氧留在 CH 上。这个碳带着一个氢，恢复 C=O 后得到醛。左边的酰胺羰基碳和氮重新组成 –N⁺≡C⁻，得到环丙基异腈。乙酰基对应乙酸。把 R′ 展开，就得到下面三种原料。
+<p align="center"><img src="docs/images/passerini-addition.png" width="515" alt="环丙基异腈的末端碳进攻醛的羰基碳，乙酸提供质子。"></p>
 
-<p align="center"><img src="docs/images/passerini-reactants.png" width="775" alt="从左到右为环丙基异腈、保留原有酰胺和双环的醛、乙酸。"></p>
+新键的左端现在是腈鎓离子中与氮形成三键的碳。乙酸根的氧进攻这个碳，碳氮三键中的一对 π 电子移到氮上，氮的正电荷随之消失。
 
-对照[官方答案](https://edu.rsc.org/download?ac=546365#page=4)，注意三元环直接连的是氮。若写成环丙基–C≡N，就画成了腈。
+<p align="center"><img src="docs/images/passerini-capture.png" width="492" alt="乙酸根进攻腈鎓离子，碳氮三键变成双键。"></p>
 
-<details>
-<summary>这条机理是题目给的吗？</summary>
+### 乙酰基从一个氧转移到另一个氧
 
-试卷给出了通式，评分标准列出三种原料。弯箭头采用文献提出的[经腈鎓离子的路径](https://pubmed.ncbi.nlm.nih.gov/25974627/)，省略了协助质子转移的其他酸分子。第二张机理图只画了[重排](https://pmc.ncbi.nlm.nih.gov/articles/PMC10107905/)前后的结构。
+画到这里，三个分子已经连成了一个。下图中，乙酰基还连在左边的氧上，而 E 中的乙酰基连在右边原来属于醛的氧上。
 
-</details>
+右边的羟基氧进攻乙酰基的羰基碳，分子内形成一个五元环。图下方的另一分子乙酸协助转移质子。它接受羟基上的质子，同时把自己的质子交给乙酰基的羰基氧。
 
-## 两分子丁醛缩合，为什么主链只有六个碳？
+<p align="center"><img src="docs/images/passerini-cyclization.png" width="418" alt="羟基氧与乙酰基的羰基碳成键，另一分子乙酸参与质子转移。"></p>
 
-[2020 年第 3(e) 问](https://edu.rsc.org/download?ac=515424#page=6)只给了一条缩合通式和几组数据。这道题里的 E 和上一题无关。
+在下图的五元环里，乙酰基原来的羰基碳同时连着环上的两个氧。这正是乙酰基能换位置的原因。开环时，它和左边那个氧之间的键断开，和右边那个氧之间的键保留下来。
 
-<p align="center"><img src="docs/images/ukcho-2020-3e.png" width="780" alt="英国皇家化学会 UKChO 2020 原题节选。两分子 E 在 NaOH 作用下生成 F 和水，给出分子式、红外和核磁数据。"></p>
+<p align="center"><img src="docs/images/passerini-opening.png" width="539" alt="五元环开环，乙酰基的羰基恢复，左侧氧形成酰胺羰基，氮得到质子。"></p>
 
-E 的分子式是 C₄H₈O。9.7 ppm 的信号来自醛氢，裂分为三重峰，说明旁边的碳上有两个氢。再看 0.9 ppm 的三氢三重峰，另一端是 CH₃CH₂–。拼起来就是丁醛 CH₃CH₂CH₂CHO。
+断键的那对电子用来形成左侧的 C=O。这个羰基的碳来自异腈，氧来自乙酸。与此同时，碳氮双键变成单键，氮得到一个质子。参与传递质子的乙酸也重新生成。把产物按原题的方向画出来，就得到了 E。
 
-> 丁醛我认出来了。两条四碳链连在一起，我画成了一条八碳链。到底是哪两个碳在反应？
+<p align="center"><img src="docs/images/passerini-product.png" width="500" alt="完整产物 E 和再生的乙酸。右侧原有的酰胺、双环和题设的 R 均保留。"></p>
 
-把上面那分子的醛基碳记作 1 号。OH⁻ 从它旁边的 **2 号碳**夺走一个质子，形成烯醇负离子。图中三根弯箭头表示同一步里的电子转移。
+第一步形成的 C–C 键在关环和开环时都保留了。这就解释了最初的判断。无论产物怎么画，**带乙酰氧基的碳和新生成的酰胺羰基碳一定相邻**。
 
-<p align="center"><img src="docs/images/aldol-addition.png" width="620" alt="上方烯醇负离子的 α 碳与下方丁醛的羰基碳成键。产物中央竖直的单键是新键。"></p>
+## 两分子丁醛缩合后，主链有六个碳
 
-右图中间那根竖线就是新键。它把上面的 **2 号碳**和下面的**醛基碳**连在了一起。下面的氧带负电，从水中得到一个质子后就形成羟基。这个过程叫[羟醛加成](https://openstax.org/books/organic-chemistry/pages/23-1-carbonyl-condensations-the-aldol-reaction)。
+[UKChO 2020 第 3(e) 问](https://edu.rsc.org/download?ac=515424#page=6)要求先读谱确定原料 E，再画出缩合产物 F。题目给了通式，却没提反应的名字。
 
-<p align="center"><img src="docs/images/aldol-loss.png" width="675" alt="β-羟基醛脱水后，中间竖直的单键变成双键，右上方的醛基保留。"></p>
+<p align="center"><a href="docs/images/ukcho-2020-3e.png"><img src="docs/images/ukcho-2020-3e.svg" width="780" alt="UKChO 2020 第 3(e) 问高清重排。两分子 E 生成 F 和水，附分子式、红外和氢谱数据。点击查看原卷截图。"></a></p>
 
-接下来，碱再从 2 号碳夺走一个质子。形成的烯醇负离子消去 OH⁻，刚才的竖线就变成双键。整个过程净[脱去一分子水](https://openstax.org/books/organic-chemistry/pages/23-3-dehydration-of-aldol-products-synthesis-of-enones)。
+E 的分子式是 C₄H₈O。9.7 ppm 处的一个氢是醛氢，三重峰说明相邻的碳上有两个氢。0.9 ppm 处的三氢三重峰又给出了另一端的 CH₃CH₂–。两段接起来，**E 就是丁醛**。
 
-从右上角的醛基碳开始，沿双键往下数，再往右数到末端，一共六个碳。左上角剩下的两个碳仍连在 2 号碳上，正好是乙基。于是 F 是 **2-乙基己-2-烯醛**，八个碳一个也没少。[官方答案](https://edu.rsc.org/download?ac=515426#page=6)也接受另一种双键构型。
+把醛基碳记作 1 号，旁边的碳是 2 号，也叫 α 碳。OH⁻ 从 2 号碳上夺取一个质子。留下的电子可以和羰基的 π 电子一起离域，形成烯醇负离子。
 
-## 怎么用 OCT
+<p align="center"><img src="docs/images/aldol-enolate.png" width="583" alt="丁醛的 α 氢被氢氧根夺取，生成烯醇负离子和水。"></p>
 
-把题目截图、反应式或自己画的机理发给 AI 助手。可以让它完整解题，也可以只问一句。
+另一分子丁醛保留着原来的羰基。上方烯醇负离子的 2 号碳进攻下方丁醛的醛基碳，形成右图中间那根竖直的单键。
 
-- “先别告诉我产物，提示一下第一根弯箭头从哪里出发。”
-- “我画到这里多了一个正电荷。哪一步出了问题？”
-- “这一步为什么要先加酸？把中间体画出来。”
+<p align="center"><img src="docs/images/aldol-addition.png" width="667" alt="第一分子的 2 号碳与第二分子的醛基碳成键，后者的羰基氧带负电。"></p>
 
-[Skill](skills/oct/SKILL.md) 告诉助手怎样回答不同的提问。[MCP 工具](skills/oct/references/drawing.md)负责画结构和弯箭头，检查所画的电子转移能否解释键级和电荷的变化。可以把讲解保存为可离线阅读的网页。
+第二分子原来的羰基氧从水中得到一个质子，变成羟基。产物里既有羟基，又保留了第一分子的醛基。到这里完成的是羟醛加成。
+
+<p align="center"><img src="docs/images/aldol-protonation.png" width="800" alt="醇盐从水中得到质子，生成 β-羟基醛和氢氧根。"></p>
+
+数一下原子，这时的分子式是 C₈H₁₆O₂。题目给的 F 是 C₈H₁₄O，正好少一分子水。要看清水是从哪里脱去的，可以再找一次 2 号碳。它上面还剩一个氢。
+
+<p align="center"><img src="docs/images/aldol-deprotonation.png" width="690" alt="氢氧根夺取 2 号碳上剩下的氢，生成第二个烯醇负离子。"></p>
+
+OH⁻ 夺取这个氢后，又得到一个烯醇负离子。接着，醛基的 C=O 恢复，旁边的羟基以 OH⁻ 离去。刚才形成的那根竖直单键变成了双键，与醛基共轭。
+
+<p align="center"><img src="docs/images/aldol-elimination.png" width="757" alt="消去氢氧根后得到共轭烯醛。两分子丁醛之间的新键变成双键。"></p>
+
+从右上方的醛基碳开始，沿双键向下，再往右数到链端，一共六个碳。第一分子原来的 3 号和 4 号碳留在左上方，成了 2 号碳上的乙基。所以 [F 是 2-乙基己-2-烯醛](https://edu.rsc.org/download?ac=515426#page=6)。题目中 1628 和 1687 cm⁻¹ 两个吸收峰也分别与共轭体系中的 C=C 和 C=O 相符。
+
+## 使用 OCT
+
+[Skill](skills/oct/SKILL.md) 负责组织讲解，[MCP 工具](skills/oct/references/drawing.md)负责绘制结构和弯箭头，检查电子转移与键级、电荷的变化是否相符。可以只看某一步，也可以把整段讲解保存成离线网页。
 
 ### 在 Codex 中安装
 
@@ -90,21 +102,14 @@ mkdir -p "$HOME/.agents/skills"
 ln -s "$PWD/skills/oct" "$HOME/.agents/skills/oct"
 ```
 
-保留这个目录，打开新对话，附上题图并输入 `$oct 请画出通式里的机理，再用它解释 E 该从哪里拆。`
+保留这个目录。在新对话里附上题图，输入 `$oct`，再写明想了解的步骤。
 
 其他支持 Skill 和 MCP 的助手可以加载[整个 Skill 目录](skills/oct)，再把 `.venv/bin/oct-tutor` 的绝对路径注册为 stdio 服务。Windows 下使用 `.venv\Scripts\oct-tutor.exe`。
 
-<details>
-<summary>图的来源与测试方法</summary>
+## 题图与许可
 
-两张原题截图节选自英国皇家化学会发布的 UKChO 试卷，仅裁去无关内容。截图及其改编部分沿用原卷的 CC BY-NC-SA 许可。作者名单和许可见 [2026 年第 15 页](https://edu.rsc.org/download?ac=546364#page=15)与 [2020 年第 14 页](https://edu.rsc.org/download?ac=515424#page=14)。
+题图来自英国皇家化学会发布的 UKChO 试卷。[2026 年试题](https://edu.rsc.org/download?ac=546364#page=15)直接截自原卷。[2020 年试题](https://edu.rsc.org/download?ac=515424#page=14)中的反应式和谱学数据经过重新排版，点击题图可查看原截图。题图及其改编部分沿用 CC BY-NC-SA 许可，作者名单见原卷。
 
-学生提问为示例。本文的机理和答案图用 ChemDraw 单独排版绘制。开源版默认使用 RDKit 预览，无需安装 ChemDraw，自动排版与本文插图会有差异。
+本文的机理图用 ChemDraw 单独排版绘制。OCT 默认使用 RDKit 预览，自动排版与文中插图会有差异。
 
-[这两道题的测试](tests/test_ukcho.py)用甲基代表第一题中不参与反应的 R′，固定每幅弯箭头图的反应物和产物，再逐根删去或反转弯箭头。两个例子共有 8 根弯箭头，16 种错误都能检出。这个检查能发现电子去向和给定结构之间的矛盾，不能单独证明反应实际经过哪条路径。
-
-在仓库根目录运行 `.venv/bin/python -m unittest discover -s tests` 即可复现。
-
-</details>
-
-[代码采用 MIT 许可证](LICENSE)
+[代码采用 MIT 许可证](LICENSE) · [机理测试](tests/test_ukcho.py)

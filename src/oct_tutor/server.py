@@ -11,7 +11,9 @@ server = MCPServer(
     "OCT · Organic Chemistry Tutor",
     instructions=(
         "Address the student's own question in their language. Keep the printed task separate "
-        "from any follow-up. For a hint, stop before the answer. For a mechanism, explain why "
+        "from any follow-up. Use direct prose and descriptive headings without invented dialogue. "
+        "For a hint, stop before the answer. For a full mechanism, retain the skeleton, show "
+        "intermediates and proton transfers, and explain why "
         "the indicated bonds change. A balanced proposal alone cannot establish a pathway."
     ),
 )

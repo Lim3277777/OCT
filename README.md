@@ -4,77 +4,89 @@
 
 <p align="center"><strong>English</strong> · <a href="README.zh-CN.md">简体中文</a></p>
 
-What do you search for when a problem gives you a reaction but never names it?
+You can earn every mark on an organic synthesis problem by matching a product to the general reaction at the top of the page. Close the paper and try drawing the steps in between. It's often much harder to get past the first arrow.
 
-Send a screenshot to an AI assistant with OCT installed. Ask, “How did those two carbons end up next to each other? Can you draw the mechanism?” In these two UK Chemistry Olympiad problems, following one new bond tells you how to tackle the next part.
+One problem from the 2026 UK Chemistry Olympiad asks you to work backward from compound E to three starting materials. The mark scheme shows three structures. There isn't a single intermediate on the page.
 
-## Two amides in E. Which one did we just make?
+Understanding those steps pays off the next time the starting materials change or the product is drawn the other way around. Send the problem to an AI assistant with OCT installed. It can draw the mechanism using the structures in front of you and explain how each bond changes. You can start with a screenshot even if you don't know the name of the reaction.
 
-[UKChO 2026, Question 2(g)](https://edu.rsc.org/download?ac=546364#page=4) gives the general Passerini reaction and asks you to work backward from E to three starting materials. Look at where the amide sits in the general scheme, then look at E.
+## Working backward from compound E
 
-<p align="center"><img src="docs/images/ukcho-2026-2g.png" width="780" alt="Royal Society of Chemistry, UKChO 2026. The general Passerini reaction and compound E, followed by the question asking for three starting materials."></p>
+[UKChO 2026, Question 2(g)](https://edu.rsc.org/download?ac=546364#page=4) introduces the Passerini reaction. A carboxylic acid, an isocyanide and an aldehyde or ketone give a product containing both an ester and an amide.
 
-> The amide in the scheme is on the right. E has an amide on the right, too. Why does the answer leave that whole side intact? Can you draw the mechanism?
+<p align="center"><img src="docs/images/ukcho-2026-2g.png" width="780" alt="Royal Society of Chemistry, UKChO 2026. The general Passerini reaction and compound E."></p>
 
-Find the CH in E with an acetate group (–OCOCH₃) pointing down. **The amide carbonyl directly bonded to that CH is on the left.** A carbon and a nitrogen separate the other amide carbonyl from the same CH.
+The general scheme shows the amide on the right. E also has an amide on the right, but the one formed in this reaction is **on the left**.
 
-Why does it matter that those two carbons are neighbors? Let R′ stand for everything to the right of that CH, including the other amide and the fused rings. Now we can see how the three pieces fit together.
+Follow the acetate group (–OCOCH₃) at the bottom of E up to the CH bonded to its oxygen. That CH is directly attached to the carbonyl carbon of the left-hand amide. The same two carbons are neighbors in the general scheme, drawn the other way around.
 
-<p align="center"><img src="docs/images/passerini-addition.png" width="750" alt="The terminal carbon of cyclopropyl isocyanide attacks the aldehyde. Acetate then attacks the nitrilium carbon as a pair of electrons moves to nitrogen."></p>
+Disconnect those two carbons and cut the bond between the acetyl group and the ester oxygen, leaving that oxygen on the CH. The CH bearing the acetate group has one hydrogen, so restoring its C=O gives an aldehyde. The nitrogen and carbonyl carbon of the left-hand amide came from an isocyanide. The three-membered ring stayed attached to nitrogen throughout. The acetyl group came from acetic acid.
 
-1. The terminal carbon of the isocyanide uses its lone pair to attack the carbonyl carbon of the aldehyde. **This forms the bond between the two carbons.** The aldehyde oxygen picks up a proton from acetic acid to give an OH group.
-2. The former isocyanide carbon is now triple-bonded to a positively charged nitrogen. An oxygen of acetate attacks that carbon as one π electron pair moves from the triple bond onto nitrogen.
+<p align="center"><img src="docs/images/passerini-reactants.png" width="775" alt="Cyclopropyl isocyanide, the aldehyde with its original amide and fused rings, and acetic acid."></p>
 
-<p align="center"><img src="docs/images/passerini-rearrangement.png" width="650" alt="The acetyl group moves from the upper oxygen to the lower OH. The upper oxygen becomes the amide carbonyl oxygen."></p>
+Those are the [three structures the exam asks for](https://edu.rsc.org/download?ac=546365#page=4). Drawing the reaction forward reveals something harder to spot in the scheme. Although the aldehyde already has a C=O bond, neither atom of that bond ends up in the new amide carbonyl.
 
-Follow the acetyl group (CH₃CO–) at the top left. It moves from the upper oxygen to the OH below. The upper oxygen stays on its original carbon and forms a C=O as nitrogen gains a proton. **The isocyanide carbon is now the amide carbonyl carbon. The aldehyde carbon is the CH bearing the acetate group.** The bond between them has stayed intact.
+### Forming the new carbon–carbon bond
 
-> So which two bonds should I cut in E?
+The terminal carbon of the isocyanide has a lone pair. In the aldehyde, oxygen draws electron density away from the carbonyl carbon, leaving it partially positive. The isocyanide carbon attacks that carbon. As the new C–C bond forms, the aldehyde oxygen takes a proton from acetic acid to give an OH group.
 
-Disconnect the C–C bond we just traced. Then cut the O–C(=O)CH₃ bond, keeping the oxygen on the CH. Restoring the C=O there gives an aldehyde because that carbon bears a hydrogen. On the left, restore the triple bond between the amide nitrogen and carbonyl carbon (–N⁺≡C⁻) to recover cyclopropyl isocyanide. The acetyl group comes from acetic acid. Expand R′ and you have all three starting materials.
+<p align="center"><img src="docs/images/passerini-addition.png" width="515" alt="Cyclopropyl isocyanide attacks the aldehyde as acetic acid donates a proton."></p>
 
-<p align="center"><img src="docs/images/passerini-reactants.png" width="775" alt="Cyclopropyl isocyanide, an aldehyde retaining the other amide and the fused rings, and acetic acid."></p>
+The carbon at the left end of the new bond is now triple-bonded to a positively charged nitrogen. An oxygen of acetate attacks this carbon. One π pair from the triple bond moves onto nitrogen, neutralizing its charge.
 
-Compare the [mark scheme](https://edu.rsc.org/download?ac=546365#page=4). The three-membered ring is bonded directly to nitrogen. Drawing cyclopropyl–C≡N would give a nitrile.
+<p align="center"><img src="docs/images/passerini-capture.png" width="492" alt="Acetate attacks the nitrilium carbon. The carbon–nitrogen triple bond becomes a double bond."></p>
 
-<details>
-<summary>Does the exam give this mechanism?</summary>
+### Moving the acetyl group from one oxygen to another
 
-The paper gives the general reaction and the mark scheme shows the starting materials. Our arrows follow a [proposed nitrilium pathway](https://pubmed.ncbi.nlm.nih.gov/25974627/). We omit additional acid molecules that assist proton transfer. The second mechanism diagram shows the structures before and after the [rearrangement](https://pmc.ncbi.nlm.nih.gov/articles/PMC10107905/).
+All three pieces are now joined. In the structure below, the acetyl group is still attached to the oxygen on the left. In E, it sits on the oxygen on the right, the one that came from the aldehyde.
 
-</details>
+The OH on the right attacks the acetyl carbonyl carbon, closing a five-membered ring. A second molecule of acetic acid, drawn underneath, takes a proton from the OH while donating its own proton to the acetyl carbonyl oxygen.
 
-## Two four-carbon aldehydes. Why a six-carbon parent chain?
+<p align="center"><img src="docs/images/passerini-cyclization.png" width="418" alt="The hydroxy oxygen bonds to the acetyl carbonyl carbon as a second acetic acid molecule transfers protons."></p>
 
-[UKChO 2020, Question 3(e)](https://edu.rsc.org/download?ac=515424#page=6) gives a general condensation scheme and some spectra. The letter E now refers to a different compound.
+In the five-membered ring, the former acetyl carbonyl carbon is bonded to **both** ring oxygens. That brief overlap makes the transfer possible. When the ring opens, the bond to the left oxygen breaks and the bond to the right oxygen stays intact.
 
-<p align="center"><img src="docs/images/ukcho-2020-3e.png" width="780" alt="Royal Society of Chemistry, UKChO 2020. Two molecules of E form F and water in the presence of NaOH. The paper gives molecular formulas, IR and NMR data."></p>
+<p align="center"><img src="docs/images/passerini-opening.png" width="539" alt="Ring opening restores the ester carbonyl and forms the amide carbonyl as nitrogen gains a proton."></p>
 
-E has the formula C₄H₈O. The aldehyde proton at 9.7 ppm gives a triplet, so the adjacent carbon carries two hydrogens. The three-proton triplet at 0.9 ppm puts a CH₃CH₂– group at the other end. That gives butanal, CH₃CH₂CH₂CHO.
+The electrons from the broken bond form the amide C=O. Its carbon came from the isocyanide and its oxygen came from acetic acid. Nitrogen gains a proton, and the second molecule of acetic acid is regenerated. Here is E in the orientation used in the paper.
 
-> I got butanal, but I joined the two chains end to end and drew eight carbons in a row. Which carbons actually join up?
+<p align="center"><img src="docs/images/passerini-product.png" width="500" alt="E and the regenerated acetic acid. The original amide, fused rings and R substituent remain intact."></p>
 
-Number the aldehyde carbon of the upper molecule C1. Hydroxide removes a proton from **C2**, the carbon next to it, to form an enolate. All three curved arrows below belong to the same step.
+The first bond we picked out in E connects the former aldehyde carbon to the former isocyanide carbon. They joined in the first step and stayed together through both ring closure and ring opening. **That bond tells us where to disconnect E**, whichever way the structure is drawn.
 
-<p align="center"><img src="docs/images/aldol-addition.png" width="620" alt="The alpha carbon of the upper enolate bonds to the carbonyl carbon of the lower butanal. The new bond is vertical in the structure on the right."></p>
+## Two molecules of butanal give a six-carbon parent chain
 
-The vertical line in the middle of the product is the new bond. It joins **C2 of the upper molecule** to **the aldehyde carbon of the lower one**. The lower oxygen now carries a negative charge. It takes a proton from water to give the alcohol shown below. This is an [aldol addition](https://openstax.org/books/organic-chemistry/pages/23-1-carbonyl-condensations-the-aldol-reaction).
+[UKChO 2020, Question 3(e)](https://edu.rsc.org/download?ac=515424#page=6) takes us in the other direction. We have to identify the starting material from spectra and then draw the condensation product. The paper shows the general reaction without naming it.
 
-<p align="center"><img src="docs/images/aldol-loss.png" width="675" alt="Dehydration turns the vertical single bond into a double bond. The aldehyde at the upper right remains intact."></p>
+<p align="center"><a href="docs/images/ukcho-2020-3e.png"><img src="docs/images/ukcho-2020-3e.svg" width="780" alt="A typeset version of UKChO 2020, Question 3(e), showing the general condensation, formulas and spectral data. Select the figure for the original exam excerpt."></a></p>
 
-Base removes the remaining proton from C2. The resulting enolate expels hydroxide, turning that vertical line into a double bond. Overall, the molecule [loses water](https://openstax.org/books/organic-chemistry/pages/23-3-dehydration-of-aldol-products-synthesis-of-enones).
+The formula of E is C₄H₈O. The aldehyde proton at 9.7 ppm appears as a triplet, indicating two hydrogens on the neighboring carbon. A three-proton triplet at 0.9 ppm places CH₃CH₂– at the other end. Putting these pieces together gives **butanal**.
 
-Start at the aldehyde in the upper right, count down through the double bond and follow the chain to the right. That gives six carbons. The two carbons at the upper left are still attached to C2 as an ethyl branch. All eight are present in F, **2-ethylhex-2-enal**. The [mark scheme](https://edu.rsc.org/download?ac=515426#page=6) accepts either alkene geometry.
+Number the aldehyde carbon C1. Its neighbor, C2, is the α carbon. Hydroxide removes a proton from C2. The resulting negative charge can spread over the α carbon and the carbonyl oxygen, giving an enolate.
+
+<p align="center"><img src="docs/images/aldol-enolate.png" width="583" alt="Hydroxide removes an alpha proton from butanal to give the enolate and water."></p>
+
+A second molecule of butanal still has its carbonyl group. C2 of the upper enolate attacks the aldehyde carbon of the lower molecule. The new bond is the vertical line in the middle of the structure on the right.
+
+<p align="center"><img src="docs/images/aldol-addition.png" width="667" alt="C2 of the first molecule forms a bond to the aldehyde carbon of the second. The second carbonyl oxygen gains a negative charge."></p>
+
+The negatively charged oxygen takes a proton from water, giving an alcohol. The aldehyde of the first molecule is still present. This completes the aldol addition.
+
+<p align="center"><img src="docs/images/aldol-protonation.png" width="800" alt="The alkoxide takes a proton from water to give a beta-hydroxy aldehyde and hydroxide."></p>
+
+Counting atoms gives C₈H₁₆O₂. The formula given for F is C₈H₁₄O, exactly one water molecule short. To trace the loss of water, go back to C2. It still has one hydrogen.
+
+<p align="center"><img src="docs/images/aldol-deprotonation.png" width="690" alt="Hydroxide removes the remaining proton on C2, forming a second enolate."></p>
+
+Hydroxide removes that hydrogen to form another enolate. As the aldehyde C=O re-forms, the neighboring OH group leaves as hydroxide. The vertical single bond becomes a double bond conjugated with the carbonyl.
+
+<p align="center"><img src="docs/images/aldol-elimination.png" width="757" alt="Elimination gives a conjugated aldehyde. The bond joining the two butanal molecules is now a double bond."></p>
+
+Start at the aldehyde carbon in the upper right, count down through the double bond and follow the chain to the right. That gives six carbons. The original C3 and C4 of the first molecule sit at the upper left as an ethyl branch on C2. All eight carbons are present in [F, 2-ethylhex-2-enal](https://edu.rsc.org/download?ac=515426#page=6). The IR bands at 1628 and 1687 cm⁻¹ are consistent with the conjugated C=C and C=O bonds, respectively.
 
 ## Using OCT
 
-Attach a reaction scheme or a photo of your work. You can ask for a worked solution or point to one step.
-
-- “Just a hint. Where should my first arrow start?”
-- “I ended up with an extra positive charge. Which step went wrong?”
-- “Why do we add acid first? Show me the intermediate.”
-
-The [Skill](skills/oct/SKILL.md) guides the explanation. The [MCP tools](skills/oct/references/drawing.md) draw structures and check whether the arrows account for the changes in bonds and charges. You can also save the diagrams and explanation together as an offline web page.
+The [Skill](skills/oct/SKILL.md) guides the explanation. The [MCP tools](skills/oct/references/drawing.md) draw structures and check whether the arrows account for the changes in bond orders and charges. You can focus on a single step or save the whole explanation as an offline web page.
 
 ### Install in Codex
 
@@ -90,21 +102,14 @@ mkdir -p "$HOME/.agents/skills"
 ln -s "$PWD/skills/oct" "$HOME/.agents/skills/oct"
 ```
 
-Keep the checkout in place. Start a new conversation, attach the problem and try `$oct Draw the mechanism and show me where to disconnect E.`
+Keep the checkout in place. In a new conversation, attach the problem and type `$oct` followed by the step you want explained.
 
 For another agent that supports skills and MCP, install the [skill directory](skills/oct) and register the absolute path to `.venv/bin/oct-tutor` as a stdio server. On Windows, use `.venv\Scripts\oct-tutor.exe`.
 
-<details>
-<summary>About the figures and tests</summary>
+## Figures and credits
 
-The two exam excerpts are cropped from the Royal Society of Chemistry’s UK Chemistry Olympiad papers. The excerpts and their adaptations retain the papers’ CC BY-NC-SA terms. See the author credits and licenses for [2026, p. 15](https://edu.rsc.org/download?ac=546364#page=15) and [2020, p. 14](https://edu.rsc.org/download?ac=515424#page=14).
+The exam excerpts come from the Royal Society of Chemistry’s UK Chemistry Olympiad papers. We cropped the [2026 paper](https://edu.rsc.org/download?ac=546364#page=15) and typeset the reaction schemes and spectral data from the [2020 paper](https://edu.rsc.org/download?ac=515424#page=14) for clarity. Select the 2020 figure to view the original crop. The excerpts and their adaptations retain the papers’ CC BY-NC-SA terms. Author credits appear in the linked papers.
 
-The student questions are illustrative. We laid out the mechanism and answer figures separately in ChemDraw. OCT runs without ChemDraw and uses RDKit for previews by default. Automatic layouts will differ from these illustrations.
+We laid out the mechanism figures separately in ChemDraw. OCT uses RDKit for previews by default. Automatic layouts will differ from these illustrations.
 
-[The example tests](tests/test_ukcho.py) use methyl for the spectator group R′ in the first problem. They hold the starting and ending structures fixed for each set of arrows, then remove or reverse one curved arrow at a time. Across the eight arrows in these two examples, the checker flags all 16 changes. This tests electron accounting. Establishing which pathway a reaction follows requires chemical evidence.
-
-Run `.venv/bin/python -m unittest discover -s tests` from the repository root to repeat the tests.
-
-</details>
-
-[Code license (MIT)](LICENSE)
+[Code license (MIT)](LICENSE) · [Mechanism tests](tests/test_ukcho.py)

@@ -130,8 +130,8 @@ def _label(node, a, size):
         )
 
 
-def _unspecified_oh(mol):
-    """An explicit proton on C=OH+ can otherwise imply an unassigned E/Z choice."""
+def _unspecified_geometry(mol):
+    """Use a wavy adjacent bond when 2D coordinates alone would assign E/Z."""
     carriers = set()
     for candidate in Chem.FindPotentialStereo(Chem.Mol(mol)):
         if (
@@ -140,7 +140,24 @@ def _unspecified_oh(mol):
         ):
             continue
         bond = mol.GetBondWithIdx(candidate.centeredOn)
-        for atom in (bond.GetBeginAtom(), bond.GetEndAtom()):
+        ends = bond.GetBeginAtom(), bond.GetEndAtom()
+        if all(atom.GetAtomicNum() == 6 for atom in ends) and not bond.IsInRing():
+            # Avoid changing a stereocenter or a neighboring alkene's assignment.
+            options = []
+            for atom in ends:
+                for link in atom.GetBonds():
+                    other = link.GetOtherAtom(atom)
+                    if (
+                        link.GetBondType() == Chem.BondType.SINGLE
+                        and link.GetBondDir() == Chem.BondDir.NONE
+                        and not link.IsInRing()
+                        and other.GetChiralTag() == Chem.ChiralType.CHI_UNSPECIFIED
+                        and all(b.GetBondType() == Chem.BondType.SINGLE for b in other.GetBonds())
+                    ):
+                        options.append((other.GetDegree(), link.GetIdx()))
+            if options:
+                carriers.add(min(options)[1])
+        for atom in ends:
             if atom.GetAtomicNum() == 8 and atom.GetFormalCharge() == 1:
                 for link in atom.GetBonds():
                     if link.GetOtherAtom(atom).GetAtomicNum() == 1:
@@ -152,7 +169,7 @@ def write(drawing) -> str:
     from .chemistry import identity
 
     mol, points = drawing.mol, drawing.xy
-    unassigned = _unspecified_oh(mol)
+    unassigned = _unspecified_geometry(mol)
     visible = points + drawing.plus + [c.at(i / 20) for c in drawing.curves for i in range(21)]
     bb = _box(visible, 24)
     root = _root(bb)

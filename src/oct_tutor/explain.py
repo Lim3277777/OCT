@@ -87,14 +87,15 @@ def _panel(event, pair, cn, answer):
         if event.kind == "resonance"
         else ("生成" if cn else "Gives")
     )
-    lead = answer.strip() or event.reason.strip()
-    lines = [lead] if lead else []
-    lines.extend(text for text in event.notes if text != lead)
-    keys = "".join(f"<li>{escape(s)}</li>" for s in lines)
+    conclusion = answer.strip() or event.reason.strip()
+    lines = [text for text in event.notes if text != conclusion]
+    if conclusion:
+        lines.append(conclusion)
+    paragraphs = "".join(f"<p>{escape(text)}</p>" for text in lines)
     return (
         f'<section><div class="scheme {view} {balance}">{left}'
         f'<span class="change" aria-label="{description}">{arrow}</span>{right}</div>'
-        f"<ol>{keys}</ol></section>"
+        f"{paragraphs}</section>"
     )
 
 
@@ -107,10 +108,10 @@ def explain_mechanism(
     context: str = "",
     problem: str = "",
 ) -> dict[str, object]:
-    """Create an offline page with electron-flow diagrams. Use title for the student's question and answer for the direct explanation. Optional context is a short source label. If a student asks about a step in a longer problem, summarize the original task in problem, separately from the follow-up. Group concerted arrows together."""
+    """Create an offline page with electron-flow diagrams. Use a descriptive title. Write connected paragraphs in notes and put the chemical conclusion in answer. Do not invent a dialogue. Optional context is a short source label. If a student asks about a step in a longer problem, summarize the original task in problem, separately from the follow-up. Group concerted arrows together."""
     path = destination(output, ".html")
     if not title.strip() or not answer.strip() or not events:
-        raise ValueError("Supply a question, a direct answer and the events to draw.")
+        raise ValueError("Supply a title, conclusion and events to draw.")
     pairs = [event.diagrams() for event in events]
     cn = language == "zh"
     lang = "zh-Hans" if cn else "en"

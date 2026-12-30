@@ -109,11 +109,37 @@ def _fold_diene(mol, ids, moves):
     return [z + origin for z in points], [origin + 42]
 
 
-def _arrange(mol, ids, moves):
+def _arrange(mol, ids, moves, *, alternative=False, turn=0):
     # Turn the two partners to face one another without reflecting a stereocenter.
-    rdDepictor.Compute2DCoords(mol, bondLength=1.5)
+    if alternative:
+        from rdkit.Chem import rdCoordGen
+
+        rdCoordGen.AddCoords(mol)
+        scale = 30
+    else:
+        rdDepictor.Compute2DCoords(mol, bondLength=1.5)
+        scale = 20
+        # A drawn alpha H opposite the next carbon leaves no clear arc to the pi bond.
+        for src, dst in moves:
+            if len(src) != 2 or len(dst) != 2 or len(set(src) & set(dst)) != 1:
+                continue
+            h, c, other = (
+                ids[next(iter(group))]
+                for group in (set(src) - set(dst), set(src) & set(dst), set(dst) - set(src))
+            )
+            if (
+                mol.GetAtomWithIdx(h).GetAtomicNum() == 1
+                and mol.GetAtomWithIdx(c).GetAtomicNum() == 6
+                and mol.GetAtomWithIdx(c).GetDegree() == 4
+                and mol.GetBondBetweenAtoms(c, other) is not None
+            ):
+                from rdkit.Geometry import Point2D
+
+                guide = {c: Point2D(0, 0), h: Point2D(1.5, 0), other: Point2D(0, 1.5)}
+                rdDepictor.Compute2DCoords(mol, bondLength=1.5, coordMap=guide)
+                break
     conf = mol.GetConformer()
-    raw = [complex(p[0], -p[1]) * 20 for p in conf.GetPositions()]
+    raw = [complex(p[0], -p[1]) * scale for p in conf.GetPositions()]
     groups = list(Chem.GetMolFrags(mol))
     anchor = {}
     for src, dest in moves:
@@ -146,13 +172,15 @@ def _arrange(mol, ids, moves):
             grid = math.pi / 6
             if not mol.GetBondBetweenAtoms(a, b).IsInRingSize(5):
                 rotate *= cmath.exp(1j * (round(angle / grid) * grid - angle))
+        if k == 1 and turn:
+            rotate *= cmath.exp(1j * math.radians(turn))
         local = {i: (raw[i] - base) * rotate for i in g}
         x0 = min(p.real for p in local.values())
         if k:
-            plus.append(complex(cursor - 40, 92))
+            plus.append(complex(cursor - 28, 92))
         for i, p in local.items():
             points[i] = p + complex(cursor - x0, 92)
-        cursor = max(points[i].real for i in g) + 80
+        cursor = max(points[i].real for i in g) + 56
     if len(groups) == 2 and len(groups[0]) == 1 and anchor:
         a = groups[0][0]
         b = next(i for i in anchor if i != a)
@@ -196,6 +224,10 @@ def _arc(src, dst, pos, radius, side, reach, existing, inset, approach):
     return Curve(start, start + start_dir * height, tip + end_dir * height, tip, dots)
 
 
+class _Crowded(ValueError):
+    """The current spacing does not leave a clear arrow path."""
+
+
 def _curves(mol, points, ids, moves, plus, *, cyclic=False):
     pos = {k: points[v] for k, v in ids.items()}
     small = {i for g in Chem.GetMolFrags(mol) if len(g) <= 2 for i in g}
@@ -222,26 +254,26 @@ def _curves(mol, points, ids, moves, plus, *, cyclic=False):
             else 3.1
         )
         for side, approach in ((-1, 0.38), (1, 0.38), (-1, 1.15), (1, 1.15)):
-            for reach in (1, 1.4, 1.85):
+            for reach in (1, 1.4, 1.85, 0.72, 0.45):
                 c = _arc(src, dst, pos, radius, side, reach, existing, inset, approach)
-                samples = [c.at(i / 20) for i in range(21)]
+                samples = [c.at(i / 50) for i in range(51)]
                 # Keep the curve off labels, the skeleton and earlier arrows.
                 gap = min(
                     [abs(z - p) - radius[k] + 1.8 for z in samples for k, p in pos.items()]
                     + [_distance(z, a, b) - 2.25 for a, b in bonds for z in samples]
-                    + [abs(z - p) - 4 for z in samples for p in paths + plus]
+                    + [abs(z - p) - 5.6 for z in samples for p in paths + plus]
                     + [_distance(z, a, b) - 2 for a, b in bonds for z in c.dots]
                 )
                 score = (
                     max(0, -gap) * 100
-                    + reach
+                    + (reach if reach >= 1 else 2 - reach)
                     + approach * 0.28
                     + (0 if (c.c1 + c.c2).imag < (c.tip + c.start).imag else 0.15)
                 )
                 options.append((score, c, samples))
         score, c, samples = min(options, key=lambda option: option[0])
         if score > 78:
-            raise ValueError(
+            raise _Crowded(
                 "The arrows are too crowded for a reliable sketch. Show the structures separately."
             )
         paths.extend(samples + list(c.dots))
@@ -266,9 +298,18 @@ def layout(source: Chem.Mol, moves: list[Move] | None = None) -> Drawing:
         a.SetAtomMapNum(0)
     Chem.Kekulize(mol, clearAromaticFlags=True)
     guide = _fold_diene(mol, ids, moves or [])
-    points, plus = guide or _arrange(mol, ids, moves or [])
-    for i, z in enumerate(points):
-        mol.GetConformer().SetAtomPosition(i, (z.real / 20, -z.imag / 20, 0))
-    Chem.WedgeMolBonds(mol, mol.GetConformer())
-    curves = _curves(mol, points, ids, moves or [], plus, cyclic=guide is not None)
-    return Drawing(mol, points, curves, plus)
+    # Let RDKit try its other 2D depiction engine before rejecting a crowded step.
+    for alternative, turn in ((False, 0), (False, 60), (True, 0), (True, 60), (True, -60)):
+        xy, marks = guide or _arrange(mol, ids, moves or [], alternative=alternative, turn=turn)
+        try:
+            curves = _curves(mol, xy, ids, moves or [], marks, cyclic=guide is not None)
+        except _Crowded:
+            if guide or turn == -60:
+                raise
+            continue
+        break
+    conf = mol.GetConformer()
+    for i, z in enumerate(xy):
+        conf.SetAtomPosition(i, (z.real / 20, -z.imag / 20, 0))
+    Chem.WedgeMolBonds(mol, conf)
+    return Drawing(mol, xy, curves, marks)

@@ -4,7 +4,7 @@ interface:
   icon_small: "./assets/oct.png"
   icon_large: "./assets/oct.png"
   brand_color: "#111111"
-  default_prompt: "Use $oct to explain how the reactant becomes this product. Draw the step that accounts for the change."
+  default_prompt: "Use $oct to draw the mechanism, explain how each step changes the structure, and apply it to the problem."
 
 policy:
   allow_implicit_invocation: true
