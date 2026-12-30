@@ -165,6 +165,43 @@ def _unspecified_geometry(mol):
     return carriers
 
 
+def _fit_page(root, bb):
+    """Keep wide panels on one printed page, including arrows and labels."""
+    left, top, right, bottom = bb
+    if left >= 0 and top >= 0 and right <= 512 and bottom <= 690:
+        return
+    scale = min(1.0, 512 / (right - left), 690 / (bottom - top))
+    for item in root.iter():
+        for key in (
+            "BoundingBox",
+            "p",
+            "CurvePoints",
+            "Center3D",
+            "MajorAxisEnd3D",
+            "MinorAxisEnd3D",
+        ):
+            if key in item.attrib:
+                coords = item.get(key).split()
+                for i in range(0, len(coords) - 1, 2):
+                    coords[i] = _fmt((float(coords[i]) - left) * scale)
+                    coords[i + 1] = _fmt((float(coords[i + 1]) - top) * scale)
+                item.set(key, " ".join(coords))
+        for key in (
+            "BondLength",
+            "LineWidth",
+            "BoldWidth",
+            "MarginWidth",
+            "HashSpacing",
+            "LabelSize",
+            "CaptionSize",
+            "size",
+            "HeadSize",
+        ):
+            if key in item.attrib:
+                size = float(item.get(key)) * scale
+                item.set(key, str(round(size)) if key == "HeadSize" else _fmt(size))
+
+
 def write(drawing) -> str:
     from .chemistry import identity
 
@@ -248,6 +285,7 @@ def write(drawing) -> str:
             LineWidth="0.7",
             CurvePoints=" ".join(x for p in controls for x in _xy(p)),
         )
+    _fit_page(root, bb)
     data = etree.tostring(
         root, encoding="UTF-8", xml_declaration=True, doctype="<!DOCTYPE CDXML>"
     ).decode()

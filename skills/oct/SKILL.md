@@ -31,7 +31,7 @@ Introduce a term when it first helps. A reaction name can help with later readin
 - **General scheme.** Locate the same atoms in the actual substrate, including any implicit hydrogen. When two sites look alike, identify the neighboring group that distinguishes them.
 - **Starting materials.** Identify the new bonds before disconnecting them. Restore bond orders, H atoms and functional groups. Run the proposed partners forward to check the product.
 - **Products.** Follow the reacting atoms into the product. Use the formula, spectra or stereochemical information supplied to test the result. Bring the useful inference into the next part when that is what the student wants.
-- **Stereochemistry.** Identify where a bond actually changes. Track the same neighbors through rotations, wedge changes and priority changes. State only what is determined.
+- **Stereochemistry.** Identify each center that persists, disappears or forms. Before drawing, record the expected relationship to an unchanged group. Read it back from the rendered product using the same atom order. Check every claim of retention, inversion or facial selectivity against that drawing. If the evidence leaves a face open, keep it unspecified or label the proposal.
 - **Reagents.** Show what the reagent does in the relevant step. Distinguish a rate effect from a change in equilibrium or product selection.
 
 ## Draw a mechanism
@@ -40,4 +40,4 @@ Use the OCT MCP and [drawing guide](references/drawing.md) when a figure helps. 
 
 Show each intermediate, bond change and relevant proton transfer. Include the proton donor and acceptor, any leaving groups and regeneration of the catalyst. Keep concerted arrows together. Do not turn resonance contributors into separate steps or use a net reaction arrow to skip a rearrangement. Explain what each figure adds without narrating every mark.
 
-Verify nuclei, H atoms, isotope labels, formal charges, valence, bond orders and stereochemistry. Check that each product leads into the next drawing. Inspect the actual render for legible charges, distinct lone pairs and accurate arrow endpoints. Electron accounting tests consistency. Establishing a pathway requires chemical evidence. If a step cannot be drawn faithfully, identify the missing detail in words. Keep student work local unless sharing was requested.
+Verify nuclei, H atoms, isotope labels, formal charges, valence, bond orders and stereochemistry. Check that each product leads into the next drawing. Inspect the actual render for legible charges, distinct lone pairs and accurate arrow endpoints. Count the arrows on each panel, including the first step. Electron accounting tests consistency. Establishing a pathway requires chemical evidence. If a step cannot be drawn faithfully, identify the missing detail in words. Keep student work local unless sharing was requested.

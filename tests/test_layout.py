@@ -2,6 +2,7 @@
 
 import unittest
 from unittest.mock import patch
+from xml.etree import ElementTree
 
 from rdkit.Chem import rdDepictor
 
@@ -11,6 +12,23 @@ from oct_tutor.layout import _clear_skeleton, _Crowded, _curves, layout
 
 
 class LayoutTests(unittest.TestCase):
+    def test_wide_panel_keeps_last_fragment_and_arrow_on_page(self):
+        mol = parse("[OH-:1].[CH3:2][Br:3]." + "C" * 21 + "Cl")
+        drawing = layout(mol, [((1,), (1, 2)), ((2, 3), (3,))])
+        self.assertGreater(max(z.real for z in drawing.xy), 512)
+        root = ElementTree.fromstring(write(drawing))
+        left, top, right, bottom = map(float, root.find("page").get("BoundingBox").split())
+        self.assertTrue(0 <= left < right <= 512 and 0 <= top < bottom <= 690)
+        nodes = root.findall(".//n")
+        self.assertEqual(len(nodes), mol.GetNumAtoms())
+        self.assertEqual(len(root.findall(".//curve")), 2)
+        for node in nodes:
+            x, y = map(float, node.get("p").split())
+            self.assertTrue(left < x < right and top < y < bottom)
+        start = list(map(float, root.find(".//curve").get("CurvePoints").split()))[2:4]
+        atom = list(map(float, nodes[0].get("p").split()))
+        self.assertLess(abs(complex(*start) - complex(*atom)), float(root.get("BondLength")) / 2)
+
     def test_crossing_in_product_triggers_new_layout(self):
         mol = parse("CCCC")
         rdDepictor.Compute2DCoords(mol)

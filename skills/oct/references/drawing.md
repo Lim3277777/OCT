@@ -47,11 +47,18 @@ For example, pass the following to `explain_mechanism` after choosing an unused 
 
 If a problem leaves the proton acceptor unspecified, describe the net proton loss. Name a particular base only with evidence or as a labeled illustration. A wavy O–H bond in an editable protonated carbonyl drawing leaves the double-bond geometry unspecified.
 
+## Review stereochemistry in the finished figure
+
+Choose a reference group whose configuration is known. For rings, follow the same two ring bonds in the same order at each center, then identify the substituent and the fourth neighbor, including an implicit H. Compare faces with the reference group. At a spiro center, specify which bond enters the second ring. A wedge on a different bond can be misleading.
+
+Check the product against each statement in the explanation. For example, if two groups should be cis, verify that they are on the same face even after rotating the drawing. Distinguish ring face from axial or equatorial position. If the picture contradicts the evidence, fix the mapped structure and redraw every affected panel. If the configuration is unknown, remove the unsupported assignment. A passing `check_step` does not verify stereochemistry.
+
 ## Check the result
 
 - Read the returned `preview_engine`. OCT normally previews with RDKit. If the student asked for ChemDraw, use a configured ChemDraw renderer or provide editable CDXML and say which preview you checked. Do not take over or restart the student's editor to make a preview.
 - When making a handout, keep the product of the last step visible. The arrow panel shows the structure **before** the change. Use the paired result panel for the product, including its final charge and any specified stereochemistry. Give crowded steps their own row or page.
 - Match every intermediate to the next starting structure. Account for introduced reagents, leaving groups, charge, hydrogens and isotope labels. A balanced step alone cannot establish the pathway, stereochemistry or continuity of a sequence.
+- For a concerted step, compare each move with a visible arrow in the same panel. Keep the transferring H explicit for peracid epoxidation. If drawing fails, keep the original event and report the gap. Never omit the step or introduce an intermediate just to fit the arrows.
 - Keep the shared skeleton in the same orientation and at a common scale where possible. Follow all four substituents through rotations before claiming retention or inversion. Verify any wedge, charge, label or comparison named in the text against the actual drawing.
 - If the wedge moves to another bond, compare the arrangement of the same four groups in a common view. The wedge can change even when the stereocenter retains its geometry. If the stereochemistry is unspecified, say what remains undetermined. When the text assumes a viewing angle the output lacks, regenerate the page with a description that names the groups.
 - Inspect the rendered result. Check that the two lone-pair dots are close to the atom and separate from each other and the tail. Each arrow should start at the intended pair or bond and point clearly to the target. Look for clipped labels, collisions and obscured charges.

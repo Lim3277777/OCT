@@ -5,6 +5,7 @@ from __future__ import annotations
 import cmath
 import math
 from dataclasses import dataclass
+from itertools import chain
 
 from rdkit import Chem
 from rdkit.Chem import rdDepictor
@@ -220,12 +221,14 @@ def _clear_skeleton(mol, xy):
     return all(abs(a - b) >= 13 for i, a in enumerate(xy) for b in xy[:i])
 
 
-def _open_side(mol, points, ids, moves):
+def _open_side(mol, points, ids, moves, *, substrate=None):
     """For a buried site, try a different view down one exocyclic single bond."""
     groups = Chem.GetMolFrags(mol)
     if len(groups) != 2:
         return
     left, right = groups
+    if substrate is not None and substrate in right:
+        left, right = right, left
     for _, dst in moves:
         sites = [ids[k] for k in dst]
         if len(sites) == 2 and sum(i in left for i in sites) == 1:
@@ -262,6 +265,80 @@ def _open_side(mol, points, ids, moves):
             ]
             offset = complex(50 - min(z.real for z in xy), 88 - min(z.imag for z in xy))
             yield [z + offset for z in xy], [edge + 28 + offset]
+
+
+def _oxygen_transfer(mol, ids, moves):
+    """Match the four proposed bond shifts independently of atom numbering and order."""
+    groups = Chem.GetMolFrags(mol)
+    if (
+        len(moves) != 4
+        or len(groups) != 2
+        or any(len(src) != 2 or len(dst) != 2 for src, dst in moves)
+    ):
+        return
+    flow = {frozenset(ids[k] for k in src): frozenset(ids[k] for k in dst) for src, dst in moves}
+    pattern = Chem.MolFromSmarts("[O;D1]=[C]-[O;D2]-[O;D2]-[#1]")
+    for ox, carbon, inner, tip, h in mol.GetSubstructMatches(pattern):
+        if flow.get(frozenset((ox, carbon))) != {ox, h} or flow.get(frozenset((inner, tip))) != {
+            inner,
+            carbon,
+        }:
+            continue
+        acceptor = flow.get(frozenset((tip, h)), set()) - {tip}
+        if len(acceptor) != 1:
+            continue
+        b = next(iter(acceptor))
+        acid, alkene = sorted(groups, key=lambda g: tip not in g)
+        if b not in alkene:
+            continue
+        for bond in mol.GetAtomWithIdx(b).GetBonds():
+            a = bond.GetOtherAtomIdx(b)
+            if bond.GetBondType() == Chem.BondType.DOUBLE and flow.get(frozenset((a, b))) == {
+                a,
+                tip,
+            }:
+                return acid, alkene, (a, b), (ox, carbon, inner, tip, h)
+
+
+def _peracid_views(mol, ids, moves):
+    """Place the peroxide O beside the alkene, with its H facing the carbonyl O."""
+    match = _oxygen_transfer(mol, ids, moves)
+    if not match:
+        return
+    acid, alkene, (a, b), (ox, carbon, inner, tip, h) = match
+    # The chain is folded in bond-length units of 30 pt. Rotate the acyl group intact.
+    tail = next(
+        (
+            i.GetIdx()
+            for i in mol.GetAtomWithIdx(carbon).GetNeighbors()
+            if i.GetIdx() not in (ox, inner)
+        ),
+        None,
+    )
+    order = sorted(moves, key=lambda pair: ids[pair[0][0]] not in alkene)
+    for alternative in (False, True):
+        raw, _ = _arrange(mol, ids, order, alternative=alternative)
+        axis = unit(22 + 21j) / unit(raw[tail] - raw[carbon]) if tail is not None else 1
+        local = {i: 51 + 12j + axis * (raw[i] - raw[carbon]) for i in acid}
+        local.update({tip: 0j, h: 13 - 27j, inner: 22 + 21j, ox: 57 - 17j})
+        # A slanted double bond leaves room for an arc on each side.
+        base = -1j / unit(raw[b] - raw[a])
+        turns = (base * cmath.exp(1j * math.radians(angle)) for angle in (60, -60, 120, -120))
+        fronts = ([p * turn for p in raw] for turn in turns)
+        sides = _open_side(mol, raw, ids, order, substrate=a)
+        for points in chain(fronts, (xy for xy, _ in sides)):
+            for flip in (False, True):
+                xy = [p - points[a] for p in points]
+                for i, z in local.items():
+                    xy[i] = 112 + (z.conjugate() if flip else z)
+                plus = 68 + 0j
+                if any(
+                    _distance(plus, xy[e.GetBeginAtomIdx()], xy[e.GetEndAtomIdx()]) < 13
+                    for e in mol.GetBonds()
+                ):
+                    continue
+                offset = complex(50 - min(z.real for z in xy), 88 - min(z.imag for z in xy))
+                yield [z + offset for z in xy], [plus + offset]
 
 
 def _arc(src, dst, pos, radius, side, reach, existing, inset, approach, charged):
@@ -425,6 +502,7 @@ def layout(source: Chem.Mol, moves: list[Move] | None = None, *, views=None) -> 
         if guide:
             yield guide
             return
+        yield from _peracid_views(mol, ids, moves or [])
         turns = (0, 60, -60) if moves and len(groups) > 1 else (0,)
         for alternative in (False, True):
             for turn in turns:
